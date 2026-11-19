@@ -129,27 +129,6 @@ ScriptedImporter:
   animatedSpriteImportData: []
   spriteSheetImportData: []
   tileSetImportData:
-  - name: Background
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 4
-      width: 16
-      height: 16
-    spriteID: 8bf33b1287852420187a09b0d6fbc5ad
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 4}
   - name: Tileset_0_1
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -159,7 +138,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 28
+      y: 4
       width: 8
       height: 8
     spriteID: a4655f7167b604ba68c45f685cf0ef92
@@ -170,7 +149,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 28}
+    uvTransform: {x: 4, y: 4}
   - name: Tileset_0_2
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -180,7 +159,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 44
+      y: 20
       width: 8
       height: 8
     spriteID: 48a25dcb0444a4a86ae416a323528e37
@@ -191,7 +170,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 44}
+    uvTransform: {x: 4, y: 20}
   - name: Tileset_0_3
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -201,7 +180,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 20
-      y: 28
+      y: 4
       width: 8
       height: 8
     spriteID: 9746c420a69434fbe8d39e81f21483f5
@@ -212,7 +191,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 20, y: 28}
+    uvTransform: {x: 20, y: 4}
   - name: Tileset_0_4
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -222,7 +201,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 20
-      y: 44
+      y: 20
       width: 8
       height: 8
     spriteID: cbd6aa25cebc64fd58559aacca4be485
@@ -233,34 +212,9 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 20, y: 44}
+    uvTransform: {x: 20, y: 20}
   asepriteLayers:
   - layerIndex: 0
-    uuid:
-      value0: 332801758
-      value1: 0
-      value2: 0
-      value3: 0
-    guid: 0
-    name: Background
-    layerFlags: 15
-    layerType: 0
-    blendMode: 0
-    cells:
-    - name: Background
-      frameIndex: 0
-      additiveSortOrder: 0
-      cellRect:
-        x: 0
-        y: 0
-        width: 16
-        height: 16
-      spriteId: 8bf33b1287852420187a09b0d6fbc5ad
-    linkedCells: []
-    tileCells: []
-    tileSetIndex: 0
-    parentIndex: -1
-  - layerIndex: 1
     uuid:
       value0: 2165137747
       value1: 0
@@ -274,7 +228,7 @@ ScriptedImporter:
     cells: []
     linkedCells: []
     tileCells:
-    - layerIndex: 1
+    - layerIndex: 0
       frameIndex: 0
       cellRect:
         x: 0
@@ -343,5 +297,5 @@ ScriptedImporter:
     androidETC2FallbackOverride: 0
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 32, y: 64}
+  previousTextureSize: {x: 32, y: 32}
   canvasSize: {x: 16, y: 16}
