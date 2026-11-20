@@ -219,10 +219,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.076967925
+    x: 0
     y: 0
-    width: 0.8396501
-    height: 3.3236516
+    width: 1
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -298,6 +298,7 @@ MonoBehaviour:
   target: {fileID: 2041349267}
   mouseInfluence: 0.25
   maxMouseDistance: 8
+  mouseSmoothTime: 0.12
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -4121,7 +4122,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
