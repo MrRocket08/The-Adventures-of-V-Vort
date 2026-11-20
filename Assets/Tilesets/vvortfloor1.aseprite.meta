@@ -179,8 +179,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 20
-      y: 4
+      x: 4
+      y: 36
       width: 8
       height: 8
     spriteID: 9746c420a69434fbe8d39e81f21483f5
@@ -191,8 +191,50 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 20, y: 4}
+    uvTransform: {x: 4, y: 36}
   - name: Tileset_0_4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 52
+      width: 8
+      height: 8
+    spriteID: cbd6aa25cebc64fd58559aacca4be485
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 52}
+  - name: Tileset_0_5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 20
+      y: 4
+      width: 8
+      height: 8
+    spriteID: b257c2907971a4cb89b792ad4033fb08
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 20, y: 4}
+  - name: Tileset_0_6
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 9
@@ -204,7 +246,7 @@ ScriptedImporter:
       y: 20
       width: 8
       height: 8
-    spriteID: cbd6aa25cebc64fd58559aacca4be485
+    spriteID: ed6e5936353e1467ea0bc59b17a29780
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -233,9 +275,9 @@ ScriptedImporter:
       cellRect:
         x: 0
         y: 0
-        width: 2
-        height: 2
-      tileIndices: 01000000020000000300000004000000u
+        width: 4
+        height: 4
+      tileIndices: 01000000020000000600000005000000030000000400000005000000050000000000000000000000000000000000000000000000000000000000000000000000u
     tileSetIndex: 0
     parentIndex: -1
   tileSets:
@@ -269,6 +311,18 @@ ScriptedImporter:
         y: 8
       name: Tileset_0_4
       spriteId: cbd6aa25cebc64fd58559aacca4be485
+    - tileId: 5
+      size:
+        x: 8
+        y: 8
+      name: Tileset_0_5
+      spriteId: b257c2907971a4cb89b792ad4033fb08
+    - tileId: 6
+      size:
+        x: 8
+        y: 8
+      name: Tileset_0_6
+      spriteId: ed6e5936353e1467ea0bc59b17a29780
     guid: -1102077067
   platformSettings:
   - name: DefaultTexturePlatform
@@ -297,5 +351,5 @@ ScriptedImporter:
     androidETC2FallbackOverride: 0
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 32, y: 32}
-  canvasSize: {x: 16, y: 16}
+  previousTextureSize: {x: 32, y: 64}
+  canvasSize: {x: 32, y: 32}
