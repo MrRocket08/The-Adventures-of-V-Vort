@@ -22,8 +22,6 @@ public class CameraFollow : MonoBehaviour
 
     void LateUpdate()
     {
-        if (target == null) return;
-
         if (target == null || Mouse.current == null) return;
 
         // 1. Calculate where the mouse is relative to the CENTER of the screen (-0.5 to +0.5)
