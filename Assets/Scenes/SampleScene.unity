@@ -294,12 +294,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ef3a1db72eed48bf94de5f6a2936c83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  FollowSpeed: 3
+  followSpeed: 5
   target: {fileID: 2041349267}
-  maxLeft: -2
-  maxRight: 2
-  maxUp: 2
-  maxDown: -2
+  mouseInfluence: 0.25
+  maxMouseDistance: 5
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -4161,7 +4159,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.5483228}
+  m_Offset: {x: 0, y: 0.13708079}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -4171,7 +4169,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 0.8433364}
+  m_Size: {x: 1, y: 0.2558475}
   m_EdgeRadius: 0
 --- !u!212 &2041349266
 SpriteRenderer:
