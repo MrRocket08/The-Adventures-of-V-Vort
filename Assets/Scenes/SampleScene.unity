@@ -2508,7 +2508,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2041349263}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -2661,7 +2661,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   RB: {fileID: 2041349264}
-  speed: 0
+  maxSpeed: 15
+  acceleration: 130
+  deceleration: 100
+  turnAcceleration: 200
 --- !u!114 &2041349269
 MonoBehaviour:
   m_ObjectHideFlags: 0

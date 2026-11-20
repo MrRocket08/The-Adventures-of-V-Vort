@@ -1,12 +1,20 @@
+using System;
+using System.Xml;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    Vector2 movement;
     public Rigidbody2D RB;
-    public float speed;
+
+    [Header ("Movement")]
+    public float maxSpeed;
+    public float acceleration;
+    public float deceleration;
+    public float turnAcceleration;
+
     private InputAction moveAction;
+    private Vector2 input;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void OnEnable() {
         moveAction = InputSystem.actions.FindAction("Move");
@@ -14,11 +22,23 @@ public class PlayerMovement : MonoBehaviour
     }
 
     void Update() {
-        movement = moveAction.ReadValue<Vector2>();
+        // Clamp diagonals at magnitude 1 (lowkey minecraft godbridging vibes iykyk)
+        input = Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);
     }
     // Update is called once per frame
     void FixedUpdate()
     {
-        RB.MovePosition(RB.position + movement.normalized * speed * Time.fixedDeltaTime);
+        Vector2 velocity = RB.linearVelocity;
+        Vector2 target = input * maxSpeed;
+
+        float rate;
+        if (input == Vector2.zero)
+            rate = deceleration;
+        else if (Vector2.Dot(velocity, target) < 0f)
+            rate = turnAcceleration;
+        else
+            rate = acceleration;
+
+        RB.linearVelocity = Vector2.MoveTowards(velocity, target, rate * Time.fixedDeltaTime);
     }
 }
