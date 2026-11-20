@@ -4089,7 +4089,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2041349263}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -4142,17 +4142,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.5483228}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 1, y: 1.25}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 0.8433364}
   m_EdgeRadius: 0
 --- !u!212 &2041349266
 SpriteRenderer:
@@ -4203,7 +4203,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 3498452035619381839, guid: ebc648c57972047a4a072ba9a7ccf048, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4223,7 +4223,7 @@ Transform:
   m_GameObject: {fileID: 2041349263}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.13154, y: 0.30677, z: 0}
+  m_LocalPosition: {x: 4.4, y: 0.30677, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4243,9 +4243,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   RB: {fileID: 2041349264}
   maxSpeed: 15
-  acceleration: 130
-  deceleration: 100
-  turnAcceleration: 200
+  acceleration: 300
+  deceleration: 200
+  turnAcceleration: 150
 --- !u!114 &2041349269
 MonoBehaviour:
   m_ObjectHideFlags: 0
