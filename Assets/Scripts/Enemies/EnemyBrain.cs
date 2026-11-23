@@ -17,7 +17,7 @@ public class EnemyBrain : MonoBehaviour
 		float distance = Vector2.Distance(transform.position, player.position);
 		
 		// if the enemy is within max range and beyond min range from the player
-		if (distance <= data.detectionRange && distance >= data.detectionRange)
+		if (distance <= data.detectionRange && distance >= data.avoidanceRange)
 			motor.MoveTo(player.position);
 		else // if the enemy is too close/too far from the player
 			motor.Stop();
