@@ -372,10 +372,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.09035118
+    x: 0.022157434
     y: 0
-    width: 0.81827486
-    height: 1
+    width: 1.9591836
+    height: 2.5684648
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -3290,7 +3290,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!58 &1412328064
 CircleCollider2D:
   m_ObjectHideFlags: 0
