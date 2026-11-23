@@ -119,6 +119,93 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &291053625
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 291053627}
+  - component: {fileID: 291053626}
+  m_Layer: 0
+  m_Name: A*
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &291053626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291053625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78396926cbbfc4ac3b48fc5fc34a87d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AstarPathfindingProject::AstarPath
+  version: 1
+  data:
+    dataString: UEsDBBQAAAgIAACYn+tb52KmWAIAABQFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VEuP2jAQ/ivI51KxEKD01gaW7YEFLa32kouJJ8TCsSM/eK347x07CclS9ZTRfN/MfPNwPgiXpoTUKr3UnK0UA/K9R7xNvvRa8AXOdK/kll+h4bxzZnNPooHzRi1X6H/yYUYVYDVPf8i98OQBOp3kmdLFgu0hVsYadGdUGEBIK+ujJbo+euSMn/7Mh1zQGk69dUVrNujd0ExBWtAttSE2tIrlZCpoUQLzklvy06ChoxWIEtupOV56qoTgptZC7KUMvca0NA47QQLjFHsLAjw/B77PrdfZDV5nmQFbi9L0MucaR1RlJT9VNbeCmkOl7EiF83UmUZBU5Vz9A/efApxpVbw0ZauGbM7Twxu9pNTYzly77vln3U6eqDjQnYD3HOSrWmrlJEPQaudDnYHhvJPq3lqcQ3poeZXWB6cr/78e38QtdH+OBS92HvoaVY6tUGHeYfmgcTO/UHE4DVOnQK9X8cfAb7rv3lANPHNtLEJ1m9LL2ymnPZUswtB8N87GSksI7lp0CZIKe9lgGvu4wgesU/YBeab+tdTFa6x5BA8hwd3yB4MHaKNO922ZXJ1WYPK1s4JLaEV74BXnFCspqwvrzqQJ2zqd0bQTtnecfb4tEmWzaDgeR5CN2XA6pf0Rm0ajyST6NpsNhiM2IeH4uMQ+qdhUQuvx4NZkm1zioTU/kd5S0zJcO9P0tOTXQnVGzmWmtqkGkOsqw104aCyCr5ItGMcBbcFaLsO+yUdChEoPwJJ7oiR0ujhbTZM2S0JKflTWexISh79GQrz7fssbDUcOJ1+8SXYjt79QSwMEFAAACAgAAJif63qet11tAAAAeAAAAAkAJABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGrVipLLSrOzM9TslIw0TPSMzTXUVBKL0osyCgGihiCOKWZKSB2tJJJmqWJkampSWqaaYqRuXmirnGKuYmxmZmJhaWlgZFxiplSLFB9SWVBql9ibipET0BiSUZaZl5KZl66nntRZoo7yGil2FoAUEsBAi0AFAAACAgAAJif61vnYqZYAgAAFAUAAAsAJAAAAAAAAAAAAAAAAAAAAGdyYXBoMC5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsBAi0AFAAACAgAAJif63qet11tAAAAeAAAAAkAJAAAAAAAAAAAAAAApQIAAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLBQYAAAAAAgACALgAAABdAwAAAAA=
+    upgradeData: 
+    file_cachedStartup: {fileID: 0}
+    data_cachedStartup: 
+    cacheStartup: 0
+  showNavGraphs: 1
+  showUnwalkableNodes: 1
+  debugMode: 0
+  debugFloor: 0
+  debugRoof: 1
+  manualDebugFloorRoof: 0
+  showSearchTree: 0
+  unwalkableNodeDebugSize: 0.3
+  logPathResults: 1
+  maxNearestNodeDistance: 100
+  scanOnStartup: 1
+  fullGetNearestSearch: 0
+  prioritizeGraphs: 0
+  prioritizeGraphsLimit: 1
+  colorSettings:
+    _SolidColor: {r: 0.11764706, g: 0.4, b: 0.7882353, a: 0.9}
+    _UnwalkableNode: {r: 1, g: 0, b: 0, a: 0.5}
+    _BoundsHandles: {r: 0.29, g: 0.454, b: 0.741, a: 0.9}
+    _ConnectionLowLerp: {r: 0, g: 1, b: 0, a: 0.5}
+    _ConnectionHighLerp: {r: 1, g: 0, b: 0, a: 0.5}
+    _MeshEdgeColor: {r: 0, g: 0, b: 0, a: 0.5}
+    _AreaColors:
+    - {r: 0, g: 0, b: 0, a: 0}
+  tagNames: []
+  heuristic: 2
+  heuristicScale: 1
+  threadCount: 1
+  maxFrameTime: 10
+  batchGraphUpdates: 0
+  graphUpdateBatchingInterval: 0.2
+  euclideanEmbedding:
+    mode: 0
+    seed: 0
+    pivotPointRoot: {fileID: 0}
+    spreadOutCount: 1
+  showGraphs: 1
+--- !u!4 &291053627
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291053625}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2656,7 +2743,7 @@ GameObject:
   - component: {fileID: 1533757456}
   - component: {fileID: 1533757455}
   - component: {fileID: 1533757459}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Walls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4302,3 +4389,4 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 998145643}
   - {fileID: 2041349267}
+  - {fileID: 291053627}
