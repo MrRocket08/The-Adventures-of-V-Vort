@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 504458a97827d4305b896b053789f6ae, type: 3}
   m_Name: AlgebraWarrior
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  maxHealth: 10
+  maxHealth: 5
   defense: 1
-  moveSpeed: 5
-  detectionRange: 15
+  moveSpeed: 3
+  detectionRange: 20
+  avoidanceRange: 3
   knockbackResist: 0
