@@ -4635,7 +4635,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f3375c367f368a4ead8f95ffbb809f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  RB: {fileID: 2041349264}
+  PlayerRB: {fileID: 2041349264}
   maxSpeed: 15
   acceleration: 300
   deceleration: 200
