@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,12 +25,6 @@ public class PlayerAttack : MonoBehaviour
         {
             Shoot();
         }
-
-    }
-
-    void FixedUpdate()
-    {
-        Debug.Log($"{GetComponent<Rigidbody2D>().linearVelocity}");
     }
 
     void Shoot()
@@ -45,8 +40,6 @@ public class PlayerAttack : MonoBehaviour
         float angle = Mathf.Atan2(shootDirection.y, shootDirection.x) * Mathf.Rad2Deg;
         Rigidbody2D bullet = Instantiate(BulletPrefab, PlayerRB.position, Quaternion.Euler(0, 0, angle));
         bullet.linearVelocity = shootDirection * bulletSpeed;
-
-        Debug.Log($"{shootDirection}, {angle}, {bullet.linearVelocity}");
 
         // kill the bullet after specified time so they don't pile up
         Destroy(bullet.gameObject, bulletLifetime);
