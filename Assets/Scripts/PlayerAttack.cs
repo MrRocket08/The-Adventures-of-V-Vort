@@ -4,9 +4,11 @@ using UnityEngine.InputSystem;
 public class PlayerAttack : MonoBehaviour
 {
     public Rigidbody2D PlayerRB;
-    public Rigidbody2D BulletRB;
+    public Rigidbody2D BulletPrefab;
+    public float bulletSpeed;
+    public float bulletLifetime;
+
     private InputAction shootAction;
-    private Vector2 shootDirection;
 
     // OnEnable is called once before the first execution of Update after the MonoBehaviour is created
     void OnEnable()
@@ -18,11 +20,28 @@ public class PlayerAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        shootDirection = Vector2.Normalize((Vector2)Input.mousePosition - PlayerRB.position);
+        if (shootAction.WasPressedThisFrame())
+        {
+            Shoot();
+        }
+
     }
 
-    void FixedUpdate()
+    void Shoot()
     {
-        
+        // get the mouse screen position and then convert it to world position (compatible with PlayerRB)
+        Vector2 mouseScreen = Mouse.current.position.ReadValue();
+        Vector2 mouseWorld = Camera.main.ScreenToWorldPoint(mouseScreen);
+
+        // Direction from player to mouse, normalized to magnitude of 1
+        Vector2 shootDirection = (mouseWorld - PlayerRB.position).normalized;
+
+        // Spawn the bullet at the player and point it in the right direction
+        float angle = Mathf.Atan2(shootDirection.y, shootDirection.x) * Mathf.Rad2Deg;
+        Rigidbody2D bullet = Instantiate(BulletPrefab, PlayerRB.position, Quaternion.Euler(0, 0, angle));
+        bullet.linearVelocity = shootDirection * bulletSpeed;
+
+        // kill the bullet after specified time so they don't pile up
+        Destroy(bullet.gameObject, bulletLifetime);
     }
 }
