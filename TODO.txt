@@ -1,0 +1,9 @@
+11/23/26
+* Health & Damage System
+* Enemy Attack System
+* Collectible Powerup System
+* GAME LOOP
+  - starting waves
+  - spawning enemies & difficulty scaling
+  - powerups affecting abilities
+* Larger Fighting Stage

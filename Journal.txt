@@ -5,4 +5,12 @@
     AI: used to implement mouse-look camera movement on top of boilerplate code
 
 11/23/26
-    
+    Implemented bullet object and scripts associated with the player's attack
+    AI: helped think through a few small things in the player attack script, 
+        but it is all programmed by hand
+    Established new layers to put different objects on (Player, Bullet, Enemy, and Terrain)
+
+    Implemented A* navgrid, enemy pathfinding, and modular enemy data system
+    Created sprites for AlgebraWarrior, AlgebraBullet, PlayerBullet
+    AI: used to guide implementation of enemy pathfinding; programmed by hand
+    AI: used to troubleshoot major Unity package errors due to A* import
