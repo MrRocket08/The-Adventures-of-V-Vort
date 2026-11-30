@@ -372,10 +372,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.022157434
+    x: 0
     y: 0
-    width: 1.9591836
-    height: 2.5684648
+    width: 1
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -466,6 +466,8 @@ GameObject:
   - component: {fileID: 529270555}
   - component: {fileID: 529270550}
   - component: {fileID: 529270556}
+  - component: {fileID: 529270558}
+  - component: {fileID: 529270557}
   m_Layer: 8
   m_Name: Bullet
   m_TagString: Untagged
@@ -742,6 +744,33 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &529270557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 529270549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6805c41693bf9a343ba2a8921df478d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  damageAmount: 10
+--- !u!114 &529270558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 529270549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 142d99ca6d7c4894fa39650d7c312129, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthManager
+  healthCurrent: 10
+  healthMax: 10
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -3323,6 +3352,7 @@ GameObject:
   - component: {fileID: 1412328061}
   - component: {fileID: 1412328060}
   - component: {fileID: 1412328067}
+  - component: {fileID: 1412328068}
   m_Layer: 7
   m_Name: AlgebraWarrior
   m_TagString: Untagged
@@ -3564,6 +3594,20 @@ MonoBehaviour:
   slowWhenNotFacingTarget: 1
   whenCloseToDestination: 0
   constrainInsideGraph: 0
+--- !u!114 &1412328068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412328059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 142d99ca6d7c4894fa39650d7c312129, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthManager
+  healthCurrent: 30
+  healthMax: 30
 --- !u!1 &1533757453
 GameObject:
   m_ObjectHideFlags: 0
@@ -5016,6 +5060,7 @@ GameObject:
   - component: {fileID: 2041349268}
   - component: {fileID: 2041349270}
   - component: {fileID: 2041349269}
+  - component: {fileID: 2041349272}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -5225,6 +5270,20 @@ CapsuleCollider2D:
   m_Offset: {x: 0.003012404, y: 0.123546585}
   m_Size: {x: 0.8253295, y: 0.27721402}
   m_Direction: 1
+--- !u!114 &2041349272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041349263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 142d99ca6d7c4894fa39650d7c312129, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  healthCurrent: 50
+  healthMax: 50
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

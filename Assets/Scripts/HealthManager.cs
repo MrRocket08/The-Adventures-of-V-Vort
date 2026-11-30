@@ -9,6 +9,7 @@ public class HealthManager : MonoBehaviour
     {
         if (healthCurrent <= 0)
         {
+            Destroy(gameObject);
             // TODO cue death animation
         }
     }
