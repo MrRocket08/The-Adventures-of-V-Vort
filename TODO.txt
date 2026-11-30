@@ -15,4 +15,5 @@
   - spawning enemies & difficulty scaling
   - spawning consumables
 * Larger fighting Stage
-* Randomly generated terrain
+* More enemies, more consumables
+* (?) Randomly generated terrain
