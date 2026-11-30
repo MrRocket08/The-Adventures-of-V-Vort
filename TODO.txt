@@ -9,10 +9,13 @@
 * Larger Fighting Stage
 
 11/30/26
+* Enemy pathfinding using Unity
+* Enemy LOS attacks
 * Player damaging from enemy attacks
 * GAME LOOP (with the now-implemented game master framework)
   - starting waves
   - spawning enemies & difficulty scaling
   - spawning consumables
 * Larger fighting Stage
-* Randomly generated terrain
+* More enemies, more consumables
+* (?) Randomly generated terrain
