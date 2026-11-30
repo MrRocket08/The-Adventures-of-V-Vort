@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class Consumable : MonoBehaviour
@@ -9,13 +10,12 @@ public abstract class Consumable : MonoBehaviour
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            PickUp();
-            Destroy(gameObject);
+            PickUp(collision.gameObject);
         }
     }
 
-    public void PickUp()
+    virtual public void PickUp(GameObject player)
     {
-        
+        Destroy(gameObject);
     }
 }
