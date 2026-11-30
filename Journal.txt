@@ -25,5 +25,12 @@
         - Bullets get "damaged" and disappear when they hit things
         - Healing items work on the player character
     Created a framework for the GameMaster object and its script
-    Updated the enemy pathfinding functionality to do away with A* and
-        include line of sight
+    Implemented generalized Enemy state switching
+        - Idle, Chase, Attack, Dead
+        - AI: guided implementation; programmed by hand
+    Implemented generalized EnemyAttack framework
+        - All Enemy attacks descend from basic function with range, damage, cooldown, etc.
+        - Added SingleShotAttack for basic enemies to use
+        - AI: guided implementation; programmed by hand
+    Troubleshooted extreme Git errors and merge conflicts due to A* file breakdown for 3 hours
+        - Eventually decided to eliminate A* from project and rebuild pathfinding using Unity's package
