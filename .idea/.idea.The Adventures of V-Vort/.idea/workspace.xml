@@ -4,8 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c70c9a3d-95fb-4c77-83a8-c744506445c6" name="Changes" comment="">
+    <list default="true" id="c70c9a3d-95fb-4c77-83a8-c744506445c6" name="Changes" comment="Implemented EnemyAttack system and SingleShotAttack for basic enemies">
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Enemies/BulletShot.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Enemies/BulletShot.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Enemies/EnemyAttack.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Enemies/EnemyAttack.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.The Adventures of V-Vort/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.The Adventures of V-Vort/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemies/EnemyBrain.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemies/EnemyBrain.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/algebraWarrior.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/algebraWarrior.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/delFirer.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/delFirer.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,6 +28,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/CameraFollow.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemies/Enemy.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemies/EnemyData.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Enemies/SingleBulletShot.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/PlayerMovement.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
@@ -99,6 +109,7 @@
       <workItem from="1795144627432" duration="1037000" />
       <workItem from="1795468044069" duration="4825000" />
       <workItem from="1795554860534" duration="422000" />
+      <workItem from="1796067280887" duration="5996000" />
     </task>
     <servers />
   </component>
@@ -126,5 +137,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="Implemented EnemyAttack system and SingleShotAttack for basic enemies" />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented EnemyAttack system and SingleShotAttack for basic enemies" />
   </component>
 </project>
