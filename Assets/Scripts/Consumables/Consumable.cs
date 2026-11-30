@@ -14,7 +14,7 @@ public abstract class Consumable : MonoBehaviour
         }
     }
 
-    virtual public void PickUp(GameObject player)
+    virtual public void PickUp(GameObject player = null)
     {
         Destroy(gameObject);
     }

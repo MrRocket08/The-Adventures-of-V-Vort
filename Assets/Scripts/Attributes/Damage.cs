@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Damage : MonoBehaviour
 {
-    public float damageAmount;
+    public int damageAmount;
     private HealthManager healthManager;
 
     void OnEnable()
@@ -12,6 +12,10 @@ public class Damage : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
+        {
+            return;
+        }
         if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
         {
             collision.gameObject.GetComponent<HealthManager>().TakeDamage(damageAmount);
