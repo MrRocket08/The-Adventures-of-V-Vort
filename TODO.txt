@@ -7,3 +7,12 @@
   - spawning enemies & difficulty scaling
   - powerups affecting abilities
 * Larger Fighting Stage
+
+11/30/26
+* Player damaging from enemy attacks
+* GAME LOOP (with the now-implemented game master framework)
+  - starting waves
+  - spawning enemies & difficulty scaling
+  - spawning consumables
+* Larger fighting Stage
+* Randomly generated terrain

@@ -14,3 +14,16 @@
     Created sprites for AlgebraWarrior, AlgebraBullet, PlayerBullet
     AI: used to guide implementation of enemy pathfinding; programmed by hand
     AI: used to troubleshoot major Unity package errors due to A* import
+
+11/30/26
+    Implemented generic objects for consumable items
+        - Generic consumable item with its own abstract script
+        - Generic healing item extends the abstract script
+        - Generic speed increase powerup extends the abstract script
+    Implemented functionality for health management and damage dealing
+        - Enemy now can be killed
+        - Bullets get "damaged" and disappear when they hit things
+        - Healing items work on the player character
+    Created a framework for the GameMaster object and its script
+    Updated the enemy pathfinding functionality to do away with A* and
+        include line of sight
