@@ -9,6 +9,8 @@
 * Larger Fighting Stage
 
 11/30/26
+* Enemy pathfinding using Unity
+* Enemy LOS attacks
 * Player damaging from enemy attacks
 * GAME LOOP (with the now-implemented game master framework)
   - starting waves
