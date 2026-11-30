@@ -110,5 +110,9 @@ InitTestScene*.unity*
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 
+# Ignore A* Pathfinding Project (and its Unity .meta file)
+/Assets/AstarPathfindingProject/
+/Assets/AstarPathfindingProject.meta
+
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
