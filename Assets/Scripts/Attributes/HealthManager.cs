@@ -2,30 +2,30 @@ using UnityEngine;
 
 public class HealthManager : MonoBehaviour
 {
-    public float healthCurrent;
-    public float healthMax;
+    public int healthCurrent;
+    public int healthMax;
 
     void Update()
     {
-        if (healthCurrent <= 0)
+        if (healthCurrent < 1)
         {
             Destroy(gameObject);
             // TODO cue death animation
         }
     }
 
-    public float GetHealth()
+    public int GetHealth()
     {
         return healthCurrent;
     }
 
-    public void AddHealth(float amount)
+    public void AddHealth(int amount)
     {
         healthCurrent += amount;
         healthCurrent %= healthMax;
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(int amount)
     {
         healthCurrent -= amount;
     }
