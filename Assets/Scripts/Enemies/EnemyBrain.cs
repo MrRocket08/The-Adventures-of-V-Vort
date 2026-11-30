@@ -1,76 +1,76 @@
-using UnityEngine;
+// using UnityEngine;
 
-public class EnemyBrain : MonoBehaviour
-{
-	[SerializeField] private EnemyData data;
-	private enum State { Idle, Chase, Attack, Dead }
+// public class EnemyBrain : MonoBehaviour
+// {
+// 	[SerializeField] private EnemyData data;
+// 	private enum State { Idle, Chase, Attack, Dead }
 
-	private State state = State.Idle;
-	private EnemyMotor motor;
-	private EnemyAttack attack;
-	private Transform player;
+// 	private State state = State.Idle;
+// 	private EnemyMotor motor;
+// 	private EnemyAttack attack;
+// 	private Transform player;
 
-	private void Start()
-	{
-		motor = GetComponent<EnemyMotor>();
-		attack = GetComponent<EnemyAttack>();
-		player = GameObject.FindGameObjectWithTag("Player").transform;
+// 	private void Start()
+// 	{
+// 		motor = GetComponent<EnemyMotor>();
+// 		attack = GetComponent<EnemyAttack>();
+// 		player = GameObject.FindGameObjectWithTag("Player").transform;
 		
-		// debug message to let user know if no attack component has been added
-		if (attack == null)
-			Debug.LogError($"{name} has an EnemyBrain but no EnemyAttack component!", this);
-	}
+// 		// debug message to let user know if no attack component has been added
+// 		if (attack == null)
+// 			Debug.LogError($"{name} has an EnemyBrain but no EnemyAttack component!", this);
+// 	}
 
-	private void Update()
-	{
-		switch (state)
-		{
-			case State.Idle: UpdateIdle(); break;
-			case State.Chase: UpdateChase(); break;
-			case State.Attack: UpdateAttack(); break;
-			case State.Dead: break;
-		}
-	}
+// 	private void Update()
+// 	{
+// 		switch (state)
+// 		{
+// 			case State.Idle: UpdateIdle(); break;
+// 			case State.Chase: UpdateChase(); break;
+// 			case State.Attack: UpdateAttack(); break;
+// 			case State.Dead: break;
+// 		}
+// 	}
 
-	private void UpdateIdle()
-	{
-		float dist = Vector2.Distance(transform.position, player.position);
+// 	private void UpdateIdle()
+// 	{
+// 		float dist = Vector2.Distance(transform.position, player.position);
 
-		motor.Stop();
+// 		motor.Stop();
 		
-		if (dist <= data.detectionRange && dist > data.avoidanceRange)
-		{
-			state = State.Chase;
-		}
-	}
+// 		if (dist <= data.detectionRange && dist > data.avoidanceRange)
+// 		{
+// 			state = State.Chase;
+// 		}
+// 	}
 
-	private void UpdateChase()
-	{
-		float dist = Vector2.Distance(transform.position, player.position);
+// 	private void UpdateChase()
+// 	{
+// 		float dist = Vector2.Distance(transform.position, player.position);
 
-		if (dist > data.detectionRange)
-		{
-			state = State.Idle;
-		}
+// 		if (dist > data.detectionRange)
+// 		{
+// 			state = State.Idle;
+// 		}
 
-		if (attack.InRange(player))
-		{
-			state = State.Attack;
-			return;
-		}
+// 		if (attack.InRange(player))
+// 		{
+// 			state = State.Attack;
+// 			return;
+// 		}
 		
-		motor.MoveTo(player.position);
-	}
+// 		motor.MoveTo(player.position);
+// 	}
 
-	private void UpdateAttack()
-	{
-		if (!attack.InRange(player))
-		{
-			state = State.Chase;
-			return;
-		}
+// 	private void UpdateAttack()
+// 	{
+// 		if (!attack.InRange(player))
+// 		{
+// 			state = State.Chase;
+// 			return;
+// 		}
 		
-		motor.Stop();
-		attack.TryAttack(player);
-	}
-}
+// 		motor.Stop();
+// 		attack.TryAttack(player);
+// 	}
+// }
