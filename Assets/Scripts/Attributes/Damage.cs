@@ -12,14 +12,31 @@ public class Damage : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
+        if (collision.isTrigger) return;
+        
+        // if a player's attack hits the player, no damage
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player") && !gameObject.CompareTag("EnemyAttack"))
         {
             return;
         }
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        // if an enemy attack hits an enemy, no damage
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy") && gameObject.CompareTag("EnemyAttack"))
         {
-            collision.gameObject.GetComponent<HealthManager>().TakeDamage(damageAmount);
+            return;
         }
-        healthManager.TakeDamage(healthManager.healthCurrent);
+
+        // if the collided-with object has health, then damage it
+        if (collision.gameObject.TryGetComponent(out HealthManager hm))
+        {
+            hm.TakeDamage(damageAmount);
+            // destroy this bullet
+            healthManager.TakeDamage(healthManager.healthCurrent);
+        }
+        
+        // if the bullet collides with walls, destroy it
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Terrain"))
+        {
+            healthManager.TakeDamage(healthManager.healthCurrent);
+        }
     }
 }

@@ -1,28 +1,37 @@
-// using UnityEngine;
-// using Pathfinding;
+using UnityEngine;
+using UnityEngine.AI;
 
-// public class EnemyMotor : MonoBehaviour
-// {
-// 	[SerializeField] private EnemyData data;
-// 	private IAstarAI ai;
+public class EnemyMotor : MonoBehaviour
+{
+	[SerializeField] private EnemyData data;
+	private NavMeshAgent agent;
 
-// 	private void Awake()
-// 	{
-// 		ai = GetComponent<IAstarAI>();
-// 		ai.maxSpeed = data.moveSpeed;
-// 	}
+ 	private void Awake()
+ 	{
+		agent = GetComponent<NavMeshAgent>();
 
-// 	// assigns new positional target based on A* path
-// 	public void MoveTo(Vector2 position)
-// 	{
-// 		ai.isStopped = false;
-// 		ai.destination = position;
-// 	}
-	
-// 	public void Stop() => ai.isStopped = true;
-	
-// 	public bool ReachedEndOfPath => ai.reachedEndOfPath;
+		agent.speed = data.moveSpeed;
+		
+		// locks rotation so the sprite stays proper
+		agent.updateRotation = false;
+		agent.updateUpAxis = false;
+    }
 
-// 	// for animation/sprite flipping
-// 	public Vector2 Velocity => ai.velocity;
-// }
+ 	// assigns new positional target; agent works out resulting path
+ 	public void MoveTo(Vector2 position)
+ 	{
+ 		agent.isStopped = false;
+	    agent.SetDestination(position);
+ 	}
+
+    public void Stop()
+    {
+	    agent.isStopped = true;
+	    agent.velocity = Vector3.zero; // instantly stop
+    }
+
+    public bool ReachedEndOfPath() => !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance;
+
+ 	// for animation/sprite flipping
+ 	public Vector2 Velocity => agent.velocity;
+}
