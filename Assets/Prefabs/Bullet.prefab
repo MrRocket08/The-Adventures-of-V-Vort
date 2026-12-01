@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 5629051929425732546}
   - component: {fileID: 7264071256091235360}
   - component: {fileID: 2852360595664192026}
+  - component: {fileID: 6608969899250040615}
+  - component: {fileID: 8113988671646513204}
   m_Layer: 8
   m_Name: Bullet
   m_TagString: Untagged
@@ -290,3 +292,30 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &6608969899250040615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8528950412165458153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 142d99ca6d7c4894fa39650d7c312129, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthManager
+  healthCurrent: 1
+  healthMax: 1
+--- !u!114 &8113988671646513204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8528950412165458153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6805c41693bf9a343ba2a8921df478d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Damage
+  damageAmount: 10

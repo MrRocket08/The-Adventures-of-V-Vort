@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 3375015306756542482}
   - component: {fileID: 1137450813144872124}
   - component: {fileID: 8000062338577177085}
+  - component: {fileID: 2634009399930525249}
+  - component: {fileID: 1153250883001877450}
   m_Layer: 0
   m_Name: EnemyShot
   m_TagString: Untagged
@@ -157,3 +159,30 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &2634009399930525249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3315651484884434837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 142d99ca6d7c4894fa39650d7c312129, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthManager
+  healthCurrent: 1
+  healthMax: 1
+--- !u!114 &1153250883001877450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3315651484884434837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6805c41693bf9a343ba2a8921df478d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Damage
+  damageAmount: 10
