@@ -34,3 +34,5 @@
         - AI: guided implementation; programmed by hand
     Troubleshooted extreme Git errors and merge conflicts due to A* file breakdown for 3 hours
         - Eventually decided to eliminate A* from project and rebuild pathfinding using Unity's package
+    Implemented pathfinding using the new Unity pathfinding package
+        - AI: guided implementation; programmed by hand
