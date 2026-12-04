@@ -510,7 +510,7 @@ Camera:
     x: 0.076967925
     y: 0
     width: 0.8396501
-    height: 3.3360999
+    height: 3.7053943
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -13104,7 +13104,7 @@ TilemapCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 75350b75b48c646df8629e2f7c725729, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
