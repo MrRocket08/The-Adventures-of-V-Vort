@@ -6,6 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="c70c9a3d-95fb-4c77-83a8-c744506445c6" name="Changes" comment="Implemented EnemyAttack system and SingleShotAttack for basic enemies">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.The Adventures of V-Vort/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.The Adventures of V-Vort/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Attributes/HealthManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Attributes/HealthManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Enemies/EnemyBrain.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Enemies/EnemyBrain.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -102,6 +105,7 @@
       <workItem from="1795554860534" duration="422000" />
       <workItem from="1796067280887" duration="6379000" />
       <workItem from="1796091103693" duration="4197000" />
+      <workItem from="1796421061322" duration="752000" />
     </task>
     <servers />
   </component>

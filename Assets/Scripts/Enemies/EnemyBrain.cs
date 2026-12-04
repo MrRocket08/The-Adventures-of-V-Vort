@@ -23,6 +23,8 @@ public class EnemyBrain : MonoBehaviour
 
 	private void Update()
 	{
+		if (player == null) return;
+		
 		switch (state)
 		{
 			case State.Idle: UpdateIdle(); break;

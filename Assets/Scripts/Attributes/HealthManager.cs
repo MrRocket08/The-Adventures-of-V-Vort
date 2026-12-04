@@ -22,7 +22,7 @@ public class HealthManager : MonoBehaviour
     public void AddHealth(int amount)
     {
         healthCurrent += amount;
-        healthCurrent %= healthMax;
+        healthCurrent = Mathf.Min(healthCurrent + amount, healthMax);
     }
 
     public void TakeDamage(int amount)
