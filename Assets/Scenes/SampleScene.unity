@@ -10088,11 +10088,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingAttack
   range: 15
-  cooldown: 5
+  cooldown: 4
   damage: 10
-  bulletPrefab: {fileID: 3315651484884434837, guid: 2f9d6dd96d4954306b7966ac5b3e4336, type: 3}
+  bulletPrefab: {fileID: 3315651484884434837, guid: 4294c96141152412a95e1fce7b2885a3, type: 3}
   bulletSpeed: 8
-  timeBetweenRings: 0.2
+  numBullets: 10
 --- !u!114 &1093628302
 MonoBehaviour:
   m_ObjectHideFlags: 0
