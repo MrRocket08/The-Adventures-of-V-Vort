@@ -28,3 +28,12 @@
 * One more enemy!
 * More consumables
 * (?) Randomly generated terrain
+
+12/5/26
+* Death and Start screens
+* Reload system
+* Larger fighting stage
+BETTER:
+* Two more enemies
+* More consumables
+* Permanent upgrades between runs
