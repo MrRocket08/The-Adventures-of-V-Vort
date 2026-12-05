@@ -49,7 +49,12 @@
         - Spawns waves of enemies based on wave number and enemy rarity
         - Spawns upgrades between waves to heal or otherwise buff VVort
         - Added DelFirer and IntegralSeeker to the set of enemies that the Game Master can pick from
-        - AI: helped implement some of the more complicated and Unity-sepcific terminology 
+        - AI: helped implement some of the more complicated and Unity-specific terminology 
           towards the end. Also helped bugfix.
     Added custom backing track to the game
     Added sprites for new enemies, bullet types, and for all previously implemented power ups
+    Implemented IntegralSeeker enemy with tracking bullet attack
+        - Original tracking bullet code written by us
+        - AI: helped extend that and implement a specific type of tracking; programmed by hand
+        - Made tracking bullets pass through walls
+    Updated all existing enemy sprites and added sprites for Health and Speed consumables
