@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1153250883001877450}
   - component: {fileID: 797436056316069207}
   m_Layer: 0
-  m_Name: EnemyBounceShot
+  m_Name: EnemyRingShot
   m_TagString: EnemyAttack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
