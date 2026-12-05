@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 504458a97827d4305b896b053789f6ae, type: 3}
   m_Name: IntegralSeeker
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  rating: 3
+  rating: 5
   maxHealth: 100
   defense: 5
   moveSpeed: 5

@@ -21,7 +21,7 @@ public class SeekAttack : EnemyAttack
 			GameObject spawnedBullet =
 				Instantiate(bulletPrefab, transform.position + (Vector3) new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)), Quaternion.identity);
 			
-			spawnedBullet.GetComponent<Rigidbody2D>().linearVelocity = Random.insideUnitCircle * bulletSpeed;
+			spawnedBullet.GetComponent<Rigidbody2D>().linearVelocity = Random.insideUnitCircle.normalized * bulletSpeed;
 			spawnedBullet.GetComponent<SeekingBullet>().SetTarget(target);
 			
 			yield return new WaitForSeconds(0.25f);

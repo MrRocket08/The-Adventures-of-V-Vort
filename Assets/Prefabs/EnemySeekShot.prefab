@@ -200,8 +200,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db3a9bb72464440eb8d7f510507b928b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SeekingBullet
-  bulletAcceleration: 50
-  seekingTime: 1
+  _turnSpeed: 90
+  seekingTime: 3
 --- !u!96 &6415542296442547431
 TrailRenderer:
   serializedVersion: 4
