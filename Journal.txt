@@ -36,3 +36,10 @@
         - Eventually decided to eliminate A* from project and rebuild pathfinding using Unity's package
     Implemented pathfinding using the new Unity pathfinding package
         - AI: guided implementation; programmed by hand
+
+12/4/26
+    Implemented fixes for consumables not adding their effect/crashing on certain interactions
+    Implemented second enemy in the game, DelFirer
+        - Implemented ring attack using EnemyAttack framework
+    Implemented damage hitflash system
+        - AI: guided implementation; programmed by hand

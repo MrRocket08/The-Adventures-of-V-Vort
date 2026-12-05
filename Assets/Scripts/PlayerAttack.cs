@@ -39,6 +39,7 @@ public class PlayerAttack : MonoBehaviour
         // Spawn the bullet at the player and point it in the right direction
         float angle = Mathf.Atan2(shootDirection.y, shootDirection.x) * Mathf.Rad2Deg;
         Rigidbody2D bullet = Instantiate(BulletPrefab, PlayerRB.position, Quaternion.Euler(0, 0, angle));
+        
         bullet.linearVelocity = shootDirection * bulletSpeed;
 
         // kill the bullet after specified time so they don't pile up

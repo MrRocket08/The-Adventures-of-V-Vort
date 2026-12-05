@@ -17,3 +17,14 @@
 * Larger fighting Stage
 * More enemies, more consumables
 * (?) Randomly generated terrain
+
+12/4/26
+* Enemy LOS attacks
+* GAME LOOP (with the now-implemented game master framework)
+  - starting waves
+  - spawning enemies & difficulty scaling
+  - spawning consumables
+* Larger fighting Stage
+* One more enemy!
+* More consumables
+* (?) Randomly generated terrain
