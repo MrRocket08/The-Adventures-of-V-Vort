@@ -251,8 +251,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoubleShotSeekAttack
   range: 20
-  cooldown: 3
-  damage: 15
+  cooldown: 5
+  damage: 10
   bulletPrefab: {fileID: 3315651484884434837, guid: 3139a74762f444417a5412709bb664bd, type: 3}
-  bulletSpeed: 10
+  bulletSpeed: 20
   numBullets: 3

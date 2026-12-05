@@ -34,7 +34,7 @@ public class Damage : MonoBehaviour
         }
         
         // if the bullet collides with walls and it can't pass through, destroy it
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Terrain") && gameObject.layer == LayerMask.NameToLayer("Transient"))
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Terrain") && gameObject.layer != LayerMask.NameToLayer("Transient"))
         {
             healthManager.TakeDamage(healthManager.Health);
         }
