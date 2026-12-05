@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1153250883001877450}
   - component: {fileID: 797436056316069207}
   m_Layer: 0
-  m_Name: EnemyBounceShot
+  m_Name: EnemyRingShot
   m_TagString: EnemyAttack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -186,7 +186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6805c41693bf9a343ba2a8921df478d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damage
-  damageAmount: 10
+  damageAmount: 15
 --- !u!96 &797436056316069207
 TrailRenderer:
   serializedVersion: 4
