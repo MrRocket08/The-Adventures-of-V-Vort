@@ -58,4 +58,4 @@
         - AI: helped extend that and implement a specific type of tracking; programmed by hand
         - Made tracking bullets pass through walls
     Updated all existing enemy sprites and added sprites for Health, Speed, and Bullet Damage consumables
-    Implemented Bullet Damage consumable
+    Implemented Bullet Damage, Bullet Accuracy consumables
