@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.Tilemaps;
+using System;
 
 public class GameMaster : MonoBehaviour
 {
@@ -57,7 +58,7 @@ public class GameMaster : MonoBehaviour
     {
         enemies.Clear();
         int maxPoints, points;
-        maxPoints = points = waveNumber * waveNumber * difficulty;
+        maxPoints = points = (int) Math.Pow(waveNumber, 3 / 2f) * difficulty;
         int tries = 0;
 
         // Each enemy takes one tile off this list, so no two share a tile
@@ -65,7 +66,7 @@ public class GameMaster : MonoBehaviour
 
         while (points > 0 && tries < 3 && enemies.Count < maxEnemies && spawnPoints.Count > 0)
         {
-            GameObject enemy = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+            GameObject enemy = enemyPrefabs[UnityEngine.Random.Range(0, enemyPrefabs.Length)];
             int rating = (int) enemy.GetComponent<EnemyBrain>().Data.rating;
             if (rating > points || rating > Mathf.Max(spawnThreshold * maxPoints, 1)) {
                 tries++;
@@ -73,7 +74,7 @@ public class GameMaster : MonoBehaviour
             }
             tries = 0;
 
-            int index = Random.Range(0, spawnPoints.Count);
+            int index = UnityEngine.Random.Range(0, spawnPoints.Count);
             Vector3 spawnPos = spawnPoints[index];
             spawnPoints.RemoveAt(index);
 
@@ -113,7 +114,7 @@ public class GameMaster : MonoBehaviour
         float startX = -(upgradesPerWave - 1) * upgradeSpacing / 2f;
         for (int i = 0; i < upgradesPerWave; i++)
         {
-            GameObject prefab = consumablePrefabs[Random.Range(0, consumablePrefabs.Length)];
+            GameObject prefab = consumablePrefabs[UnityEngine.Random.Range(0, consumablePrefabs.Length)];
             Vector2 pos = upgradeSpawnPosition + new Vector2(startX + i * upgradeSpacing, 0);
             upgrades.Add(Instantiate(prefab, pos, Quaternion.identity));
         }
