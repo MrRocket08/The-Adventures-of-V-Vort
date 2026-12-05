@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyBrain : MonoBehaviour
 {
 	[SerializeField] private EnemyData data;
+	public EnemyData Data => data;
 	private enum State { Idle, Chase, Attack, Dead }
 
 	private State state = State.Idle;

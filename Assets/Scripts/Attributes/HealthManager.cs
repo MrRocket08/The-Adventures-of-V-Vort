@@ -1,10 +1,19 @@
+using System.Data.Common;
+using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections;
 
 public class HealthManager : MonoBehaviour
 {
-    public int healthCurrent;
-    public int healthMax;
+    [SerializeField] private EnemyData data;
+    [SerializeField] private int maxHealthField;
+    private int healthMax, healthCurrent;
+    public int Health => healthCurrent;
+
+    private void Start()
+    {
+        healthCurrent = healthMax = data != null ? (int) data.maxHealth : maxHealthField;
+    }
 
     private SpriteRenderer sr;
     private Color originalColor;
@@ -23,11 +32,6 @@ public class HealthManager : MonoBehaviour
             Destroy(gameObject);
             // TODO cue death animation
         }
-    }
-
-    public int GetHealth()
-    {
-        return healthCurrent;
     }
 
     public void AddHealth(int amount)

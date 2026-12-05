@@ -30,13 +30,13 @@ public class Damage : MonoBehaviour
         {
             hm.TakeDamage(damageAmount);
             // destroy this bullet
-            healthManager.TakeDamage(healthManager.healthCurrent);
+            healthManager.TakeDamage(healthManager.Health);
         }
         
         // if the bullet collides with walls, destroy it
         if (collision.gameObject.layer == LayerMask.NameToLayer("Terrain"))
         {
-            healthManager.TakeDamage(healthManager.healthCurrent);
+            healthManager.TakeDamage(healthManager.Health);
         }
     }
 }
