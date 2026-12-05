@@ -12461,7 +12461,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   PlayerRB: {fileID: 2041349264}
   BulletPrefab: {fileID: 7264071256091235360, guid: e24b2fc00e26148b696e34eda3498a60, type: 3}
-  _bulletSpread: 5
+  _bulletSpread: 7
   _bulletSpeed: 20
   _bulletDamage: 10
   bulletLifetime: 5
@@ -12499,8 +12499,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.00301242, y: 0.50704724}
-  m_Size: {x: 1.0309945, y: 0.93842685}
+  m_Offset: {x: 0.0030142777, y: -0.40841424}
+  m_Size: {x: 1.101183, y: 1.0604959}
   m_Direction: 1
 --- !u!114 &2041349272
 MonoBehaviour:
@@ -12557,6 +12557,7 @@ MonoBehaviour:
   - {fileID: 9182307791612398171, guid: ab1e7863811cd8940a818e8388492492, type: 3}
   - {fileID: 3195425097530457478, guid: 139f57228d099a743a6e49218fe94bcb, type: 3}
   - {fileID: 3195425097530457478, guid: 367367fa92e2347bbba5123244c27a16, type: 3}
+  - {fileID: 3195425097530457478, guid: 21159242abb474a34bd71bbdf7992fe0, type: 3}
   maxEnemies: 20
   upgradesPerWave: 3
   floorTilemap: {fileID: 804538144}

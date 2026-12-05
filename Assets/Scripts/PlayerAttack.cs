@@ -59,13 +59,13 @@ public class PlayerAttack : MonoBehaviour
     
     public void ChangeBulletSpeed(float changeValue)
     {
-        _bulletSpeed += changeValue;
+        _bulletSpeed += Mathf.RoundToInt(_bulletSpeed * (1 + changeValue / 100f));
         _bulletSpeed = Mathf.Max(0, _bulletSpread);
     }
     
     public void ChangeBulletDamage(int changeValue)
     {
-        _bulletDamage += changeValue;
-        _bulletDamage = (int)Mathf.Max(0, _bulletDamage);
+        _bulletDamage += Mathf.RoundToInt(_bulletDamage * (1 + changeValue / 100f));
+        _bulletDamage = Mathf.Max(0, _bulletDamage);
     }
 }

@@ -154,4 +154,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletDamageConsumable
   sprite: {fileID: -1250723397715909721, guid: a4296cc268bec4c79b2605d5fcaa690f, type: 3}
   rarity: 3
-  bulletDamageChange: 5
+  percentDamageChange: 5
