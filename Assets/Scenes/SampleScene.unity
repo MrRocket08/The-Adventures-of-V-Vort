@@ -253,10 +253,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.09035118
+    x: 0.022157434
     y: 0
-    width: 0.81827486
-    height: 1
+    width: 1.9591836
+    height: 2.5684648
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -12461,7 +12461,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   PlayerRB: {fileID: 2041349264}
   BulletPrefab: {fileID: 7264071256091235360, guid: e24b2fc00e26148b696e34eda3498a60, type: 3}
-  bulletSpeed: 20
+  _bulletSpread: 5
+  _bulletSpeed: 30
+  _bulletDamage: 10
   bulletLifetime: 5
 --- !u!70 &2041349271
 CapsuleCollider2D:

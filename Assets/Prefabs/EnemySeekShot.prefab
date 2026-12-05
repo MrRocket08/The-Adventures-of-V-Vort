@@ -201,7 +201,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SeekingBullet
   _turnSpeed: 90
-  seekingTime: 3
+  seekingTime: 2
 --- !u!96 &6415542296442547431
 TrailRenderer:
   serializedVersion: 4

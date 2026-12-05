@@ -6,7 +6,9 @@ public class PlayerAttack : MonoBehaviour
 {
     public Rigidbody2D PlayerRB;
     public Rigidbody2D BulletPrefab;
-    public float bulletSpeed;
+    [SerializeField] private float _bulletSpread;
+    [SerializeField] private float _bulletSpeed;
+    [SerializeField] private float _bulletDamage;
     public float bulletLifetime;
 
     private InputAction shootAction;
@@ -38,9 +40,10 @@ public class PlayerAttack : MonoBehaviour
 
         // Spawn the bullet at the player and point it in the right direction
         float angle = Mathf.Atan2(shootDirection.y, shootDirection.x) * Mathf.Rad2Deg;
+        angle += Random.Range(-_bulletSpread, _bulletSpread);
         Rigidbody2D bullet = Instantiate(BulletPrefab, PlayerRB.position, Quaternion.Euler(0, 0, angle));
         
-        bullet.linearVelocity = shootDirection * bulletSpeed;
+        bullet.linearVelocity = bullet.transform.right * _bulletSpeed;
 
         // kill the bullet after specified time so they don't pile up
         Destroy(bullet.gameObject, bulletLifetime);
