@@ -1,5 +1,3 @@
-using System.Data.Common;
-using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections;
 
@@ -7,7 +5,11 @@ public class HealthManager : MonoBehaviour
 {
     [SerializeField] private EnemyData data;
     [SerializeField] private int maxHealthField;
-    private int healthMax, healthCurrent;
+    [SerializeField] private int healthMax, healthCurrent;
+    [SerializeField] private float invincibilityDuration;
+    private float invincibleUntil;
+    
+    public bool IsInvincible => Time.time < this.invincibleUntil;
     public int Health => healthCurrent;
 
     private void Start()
@@ -34,14 +36,23 @@ public class HealthManager : MonoBehaviour
         }
     }
 
-    public void AddHealth(int amount)
+    //public void AddHealth(int amount)
+    //{
+    //    healthCurrent = Mathf.Min(healthCurrent + amount, healthMax);
+    //}
+
+    public void ChangeMaxHealth(int amount)
     {
-        healthCurrent = Mathf.Min(healthCurrent + amount, healthMax);
+        healthMax = Mathf.RoundToInt(healthMax * (1 + amount / 100f));
+        healthCurrent = healthMax;
     }
 
     public void TakeDamage(int amount)
     {
+        if (IsInvincible) return;
+        
         healthCurrent -= amount;
+        invincibleUntil = Time.time + invincibilityDuration;
 
         if (sr != null)
         {
@@ -55,6 +66,15 @@ public class HealthManager : MonoBehaviour
         sr.color = Color.red;
         yield return new WaitForSeconds(0.1f);
         sr.color = originalColor;
+
+        // flash character while i-frames are in effect
+        while (IsInvincible)
+        {
+            sr.enabled = !sr.enabled;
+            yield return new WaitForSeconds(0.08f);
+        }
+
+        sr.enabled = true;
         flashRoutine = null;
     }
 }

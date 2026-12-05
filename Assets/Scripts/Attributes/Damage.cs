@@ -28,6 +28,8 @@ public class Damage : MonoBehaviour
         // if the collided-with object has health, then damage it
         if (collision.gameObject.TryGetComponent(out HealthManager hm))
         {
+            if (hm.IsInvincible) return;
+            
             hm.TakeDamage(damageAmount);
             // destroy this bullet
             healthManager.TakeDamage(healthManager.Health);

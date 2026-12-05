@@ -254,4 +254,4 @@ MonoBehaviour:
   damage: 15
   bulletPrefab: {fileID: 3315651484884434837, guid: 4294c96141152412a95e1fce7b2885a3, type: 3}
   bulletSpeed: 8
-  numBullets: 10
+  numBullets: 6
