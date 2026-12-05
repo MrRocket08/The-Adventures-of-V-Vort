@@ -6,9 +6,9 @@ public class PlayerAttack : MonoBehaviour
 {
     public Rigidbody2D PlayerRB;
     public Rigidbody2D BulletPrefab;
-    [SerializeField] private float _bulletSpread;
-    [SerializeField] private float _bulletSpeed;
-    [SerializeField] private float _bulletDamage;
+    [SerializeField] private float _bulletSpread = 5f;
+    [SerializeField] private float _bulletSpeed = 20f;
+    [SerializeField] private int _bulletDamage = 10;
     public float bulletLifetime;
 
     private InputAction shootAction;
@@ -44,8 +44,28 @@ public class PlayerAttack : MonoBehaviour
         Rigidbody2D bullet = Instantiate(BulletPrefab, PlayerRB.position, Quaternion.Euler(0, 0, angle));
         
         bullet.linearVelocity = bullet.transform.right * _bulletSpeed;
+        bullet.gameObject.GetComponent<Damage>().damageAmount = _bulletDamage;
 
         // kill the bullet after specified time so they don't pile up
         Destroy(bullet.gameObject, bulletLifetime);
+    }
+    
+    // getter-setter methods
+    public void ChangeBulletSpread(float changeValue)
+    {
+        _bulletSpread += changeValue;
+        _bulletSpread = Mathf.Max(0, _bulletSpread);
+    }
+    
+    public void ChangeBulletSpeed(float changeValue)
+    {
+        _bulletSpeed += changeValue;
+        _bulletSpeed = Mathf.Max(0, _bulletSpread);
+    }
+    
+    public void ChangeBulletDamage(int changeValue)
+    {
+        _bulletDamage += changeValue;
+        _bulletDamage = (int)Mathf.Max(0, _bulletDamage);
     }
 }
