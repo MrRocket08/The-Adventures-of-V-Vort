@@ -43,3 +43,13 @@
         - Implemented ring attack using EnemyAttack framework
     Implemented damage hitflash system
         - AI: guided implementation; programmed by hand
+
+12/5/25
+    Implemented the "Game Master" object that controls the entire game loop
+        - Spawns waves of enemies based on wave number and enemy rarity
+        - Spawns upgrades between waves to heal or otherwise buff VVort
+        - Added DelFirer and IntegralSeeker to the set of enemies that the Game Master can pick from
+        - AI: helped implement some of the more complicated and Unity-sepcific terminology 
+          towards the end. Also helped bugfix.
+    Added custom backing track to the game
+    Added sprites for new enemies, bullet types, and for all previously implemented power ups
