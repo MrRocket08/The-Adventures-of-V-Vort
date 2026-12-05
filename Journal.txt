@@ -44,7 +44,7 @@
     Implemented damage hitflash system
         - AI: guided implementation; programmed by hand
 
-12/5/25
+12/5/26
     Implemented the "Game Master" object that controls the entire game loop
         - Spawns waves of enemies based on wave number and enemy rarity
         - Spawns upgrades between waves to heal or otherwise buff VVort
@@ -57,4 +57,5 @@
         - Original tracking bullet code written by us
         - AI: helped extend that and implement a specific type of tracking; programmed by hand
         - Made tracking bullets pass through walls
-    Updated all existing enemy sprites and added sprites for Health and Speed consumables
+    Updated all existing enemy sprites and added sprites for Health, Speed, and Bullet Damage consumables
+    Implemented Bullet Damage consumable
