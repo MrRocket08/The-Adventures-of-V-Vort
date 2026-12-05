@@ -1,13 +1,18 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Tilemaps;
 
 public class GameMaster : MonoBehaviour
 {
     public int difficulty = 1;
     [SerializeField] private GameObject[] enemyPrefabs;
     [SerializeField] private GameObject[] consumablePrefabs;
+    [SerializeField] private int maxEnemies = 20;
     [SerializeField] private int upgradesPerWave = 3;
-    [SerializeField] private Vector2 enemySpawnPosition = Vector2.zero;
+    [Header("Enemy Spawning")]
+    [SerializeField] private Tilemap floorTilemap;
+    [SerializeField] private Tilemap wallTilemap;
+    [SerializeField] private float minSpawnDistance = 6f;
     [SerializeField] private Vector2 upgradeSpawnPosition = Vector2.zero;
     [SerializeField] private float upgradeSpacing = 2f;
 
@@ -55,9 +60,12 @@ public class GameMaster : MonoBehaviour
         maxPoints = points = waveNumber * waveNumber * difficulty;
         int tries = 0;
 
-        while (points > 0 && tries < 3)
+        // Each enemy takes one tile off this list, so no two share a tile
+        List<Vector3> spawnPoints = GetSpawnPoints();
+
+        while (points > 0 && tries < 3 && enemies.Count < maxEnemies && spawnPoints.Count > 0)
         {
-            GameObject enemy = enemyPrefabs[UnityEngine.Random.Range(0, enemyPrefabs.Length)];
+            GameObject enemy = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
             int rating = (int) enemy.GetComponent<EnemyBrain>().Data.rating;
             if (rating > points || rating > Mathf.Max(spawnThreshold * maxPoints, 1)) {
                 tries++;
@@ -65,9 +73,38 @@ public class GameMaster : MonoBehaviour
             }
             tries = 0;
 
-            enemies.Add(Instantiate(enemy, enemySpawnPosition, Quaternion.identity));
+            int index = Random.Range(0, spawnPoints.Count);
+            Vector3 spawnPos = spawnPoints[index];
+            spawnPoints.RemoveAt(index);
+
+            enemies.Add(Instantiate(enemy, spawnPos, Quaternion.identity));
             points -= rating;
         }
+
+        if (enemies.Count == 0)
+            Debug.LogWarning("GameMaster: no open tiles far enough from the player to spawn enemies.");
+    }
+
+    // Returns the world-space centers of every open tile (floor, no wall)
+    // that is at least minSpawnDistance away from the player.
+    List<Vector3> GetSpawnPoints()
+    {
+        List<Vector3> points = new List<Vector3>();
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        Vector2 playerPos = player != null ? (Vector2) player.transform.position : Vector2.zero;
+
+        floorTilemap.CompressBounds();
+        foreach (Vector3Int cell in floorTilemap.cellBounds.allPositionsWithin)
+        {
+            if (!floorTilemap.HasTile(cell)) continue;
+
+            Vector3 world = floorTilemap.GetCellCenterWorld(cell);
+            if (wallTilemap != null && wallTilemap.HasTile(wallTilemap.WorldToCell(world))) continue;
+            if (Vector2.Distance(world, playerPos) < minSpawnDistance) continue;
+
+            points.Add(world);
+        }
+        return points;
     }
 
     void SpawnUpgrades()

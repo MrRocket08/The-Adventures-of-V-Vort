@@ -563,10 +563,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
+    x: 0.06818957
     y: 0
-    width: 0.8396501
-    height: 3.7053943
+    width: 0.40913743
+    height: 0.87431693
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -9657,8 +9657,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 142d99ca6d7c4894fa39650d7c312129, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
-  healthCurrent: 50
-  healthMax: 50
+  data: {fileID: 0}
+  maxHealthField: 0
 --- !u!50 &1093628307
 Rigidbody2D:
   serializedVersion: 5
@@ -9911,8 +9911,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 142d99ca6d7c4894fa39650d7c312129, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
-  healthCurrent: 50
-  healthMax: 50
+  data: {fileID: 0}
+  maxHealthField: 0
 --- !u!50 &1112456622
 Rigidbody2D:
   serializedVersion: 5
@@ -10306,8 +10306,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 142d99ca6d7c4894fa39650d7c312129, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
-  healthCurrent: 50
-  healthMax: 50
+  data: {fileID: 0}
+  maxHealthField: 0
 --- !u!114 &1412328068
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13958,9 +13958,12 @@ MonoBehaviour:
   consumablePrefabs:
   - {fileID: 9182307791612398171, guid: ab1e7863811cd8940a818e8388492492, type: 3}
   - {fileID: 3195425097530457478, guid: 139f57228d099a743a6e49218fe94bcb, type: 3}
+  maxEnemies: 20
   upgradesPerWave: 3
-  enemySpawnPosition: {x: 0, y: 0}
-  upgradeSpawnPosition: {x: 0, y: 0}
+  floorTilemap: {fileID: 804538144}
+  wallTilemap: {fileID: 1533757456}
+  minSpawnDistance: 6
+  upgradeSpawnPosition: {x: 0, y: 10}
   upgradeSpacing: 2
 --- !u!4 &2044506494
 Transform:
@@ -13987,12 +13990,7 @@ SceneRoots:
   - {fileID: 2041349267}
   - {fileID: 1412328066}
   - {fileID: 1093628310}
-  - {fileID: 1925550076}
   - {fileID: 1112456625}
-  - {fileID: 575717408}
-  - {fileID: 289427739}
-  - {fileID: 1748643614}
-  - {fileID: 1783193520}
   - {fileID: 1092232956}
   - {fileID: 1529991773}
   - {fileID: 1480544378}
