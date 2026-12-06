@@ -30,6 +30,11 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private int _bulletDamage = 10;
     public float bulletLifetime;
 
+    [Header("Other Information")] [SerializeField]
+    private int _luck = 1;
+
+    public int Luck => _luck;
+
     private InputAction shootAction;
 
     // OnEnable is called once before the first execution of Update after the MonoBehaviour is created

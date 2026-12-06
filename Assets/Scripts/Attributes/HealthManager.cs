@@ -7,6 +7,7 @@ public class HealthManager : MonoBehaviour
     [SerializeField] private EnemyData data;
     [SerializeField] private int maxHealthField;
     [SerializeField] private int healthMax, healthCurrent;
+    public int HealthMax => healthMax;
     [SerializeField] private float invincibilityDuration;
     private float invincibleUntil;
     private bool isDead;
