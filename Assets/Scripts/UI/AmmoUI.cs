@@ -1,0 +1,20 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class AmmoUI : MonoBehaviour
+{
+    [SerializeField] private PlayerAttack pa;
+    [SerializeField] private TMP_Text ammoText;
+    [SerializeField] private GameObject reloadBar;
+    [SerializeField] private Image reloadFill;
+
+    void Update()
+    {
+        ammoText.text = $"{pa.CurrentAmmo} / {pa.MaxAmmo}";
+        
+        reloadBar.SetActive(pa.IsReloading);
+        if (pa.IsReloading)
+            reloadFill.fillAmount = pa.ReloadProgress;
+    }
+}
