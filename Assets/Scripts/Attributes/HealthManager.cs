@@ -8,6 +8,7 @@ public class HealthManager : MonoBehaviour
     [SerializeField] private int maxHealthField;
     [SerializeField] private int healthMax, healthCurrent;
     public int HealthMax => healthMax;
+    public int HealthCurrent => healthCurrent;
     [SerializeField] private float invincibilityDuration;
     private float invincibleUntil;
     private bool isDead;

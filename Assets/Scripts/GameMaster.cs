@@ -41,6 +41,7 @@ public class GameMaster : MonoBehaviour
     private bool restarting;
 
     private GameObject player;
+    private HealthManager hm;
     private MusicPlayer music;
     private GameObject startScreen, deathScreen;
     private Text deathSubtitle;
@@ -63,6 +64,7 @@ public class GameMaster : MonoBehaviour
             Debug.LogWarning("GameMaster: no MusicPlayer in the scene; menus and game will be silent.");
 
         player = GameObject.FindGameObjectWithTag("Player");
+        hm = player.GetComponent<HealthManager>();
         if (player != null && player.TryGetComponent(out HealthManager playerHealth))
             playerHealth.Died += OnPlayerDeath;
         else
@@ -166,6 +168,9 @@ public class GameMaster : MonoBehaviour
             case State.Fighting:
                 if (AllDestroyed(enemies))
                 {
+                    // heals player to full (really wonky implementation bc of current architecture)
+                    hm.ChangeMaxHealth(0);
+                    
                     SpawnUpgrades();
                     state = State.ChoosingUpgrade;
                 }
