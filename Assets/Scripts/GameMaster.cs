@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
@@ -37,8 +38,10 @@ public class GameMaster : MonoBehaviour
 
     // Survives the scene reload so "Retry" can skip straight past the start screen
     private static bool skipStartScreen;
+    private bool restarting;
 
     private GameObject player;
+    private MusicPlayer music;
     private GameObject startScreen, deathScreen;
     private Text deathSubtitle;
 
@@ -55,6 +58,10 @@ public class GameMaster : MonoBehaviour
     {
         BuildMenus();
 
+        music = FindAnyObjectByType<MusicPlayer>();
+        if (music == null)
+            Debug.LogWarning("GameMaster: no MusicPlayer in the scene; menus and game will be silent.");
+
         player = GameObject.FindGameObjectWithTag("Player");
         if (player != null && player.TryGetComponent(out HealthManager playerHealth))
             playerHealth.Died += OnPlayerDeath;
@@ -64,7 +71,7 @@ public class GameMaster : MonoBehaviour
         if (skipStartScreen)
         {
             skipStartScreen = false;
-            StartRound();
+            StartRound(true);
         }
         else
         {
@@ -88,21 +95,39 @@ public class GameMaster : MonoBehaviour
         deathScreen.SetActive(false);
         SetPlayerControl(false);
         Time.timeScale = 0f;
+        if (music != null) music.PlayMenuMusic();
     }
 
-    void StartRound()
+    // isRetry: came from the death screen's Retry, so lead in with the plain bass
+    // instead of handing off from the menu's bass loop
+    void StartRound(bool isRetry)
     {
         startScreen.SetActive(false);
         deathScreen.SetActive(false);
         SetPlayerControl(true);
         Time.timeScale = 1f;
         state = State.SpawningWave;
+        if (music != null)
+        {
+            if (isRetry) music.PlayRetryMusic();
+            else music.PlayGameMusic();
+        }
     }
 
     // Reloading the scene resets the player, enemies, upgrades and wave count in one go
     void RestartGame(bool goStraightToRound)
     {
+        if (restarting) return;  // ignore extra clicks while the music fades
+        restarting = true;
         skipStartScreen = goStraightToRound;
+        StartCoroutine(ReloadScene(fadeMusic: goStraightToRound));
+    }
+
+    IEnumerator ReloadScene(bool fadeMusic)
+    {
+        if (fadeMusic && music != null)
+            yield return music.FadeOut();
+
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -268,7 +293,7 @@ public class GameMaster : MonoBehaviour
         startScreen = CreatePanel(canvasObj.transform, "Start Screen", startScreenColor);
         CreateText(startScreen.transform, gameTitle, 96, FontStyle.Bold);
         CreateSpacer(startScreen.transform, 40);
-        CreateButton(startScreen.transform, "Start", StartRound);
+        CreateButton(startScreen.transform, "Start", () => StartRound(false));
         CreateButton(startScreen.transform, "Quit", QuitGame);
 
         // Death screen: message, Retry, Main Menu, Quit
