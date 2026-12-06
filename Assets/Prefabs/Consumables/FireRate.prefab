@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffab0ce7199449418e59c1530d7d195b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireRateConsumable
-  rarity: 3
+  rarity: 2
   changeValueMin: 1
   changeValueMax: 3
 --- !u!1 &2728018585562383129

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AlgebraWarrior
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   rating: 1
-  maxHealth: 50
+  maxHealth: 30
   defense: 1
   moveSpeed: 3
   detectionRange: 20

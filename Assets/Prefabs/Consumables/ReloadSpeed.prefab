@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d73628ce112f4ca19b0b154a4a14b252, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReloadSpeedConsumable
-  rarity: 3
+  rarity: 2
   changeValueMin: 0.1
   changeValueMax: 0.1
 --- !u!1 &2728018585562383129

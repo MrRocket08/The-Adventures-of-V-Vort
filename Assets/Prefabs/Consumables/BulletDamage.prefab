@@ -153,9 +153,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf0212acd343542949ba5de51ca29b8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletDamageConsumable
-  rarity: 2
-  changeValueMin: 25
-  changeValueMax: 50
+  rarity: 1
+  changeValueMin: 15
+  changeValueMax: 33
 --- !u!1 &2728018585562383129
 GameObject:
   m_ObjectHideFlags: 0
