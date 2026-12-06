@@ -7,6 +7,8 @@ public class HealthManager : MonoBehaviour
     [SerializeField] private EnemyData data;
     [SerializeField] private int maxHealthField;
     [SerializeField] private int healthMax, healthCurrent;
+    public int HealthMax => healthMax;
+    public int HealthCurrent => healthCurrent;
     [SerializeField] private float invincibilityDuration;
     private float invincibleUntil;
     private bool isDead;
@@ -42,12 +44,6 @@ public class HealthManager : MonoBehaviour
             // TODO cue death animation
         }
     }
-
-    //public void AddHealth(int amount)
-    //{
-    //    healthCurrent = Mathf.Min(healthCurrent + amount, healthMax);
-    //}
-
     public void ChangeMaxHealth(int amount)
     {
         healthMax = Mathf.RoundToInt(healthMax * (1 + amount / 100f));
@@ -83,5 +79,11 @@ public class HealthManager : MonoBehaviour
 
         sr.enabled = true;
         flashRoutine = null;
+    }
+    
+    public void ChangeInvincibilityDuration(float changeValue)
+    {
+        invincibilityDuration += changeValue;
+        invincibilityDuration = Mathf.Min(1f, invincibilityDuration); // prevents i-frames longer than 1s
     }
 }

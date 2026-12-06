@@ -2,10 +2,13 @@ using UnityEngine;
 
 public class BulletAccuracyConsumable : Consumable
 {
-    public float bulletSpreadChange;
+    public override void DisplayText()
+    {
+        consText.text = $"-{2 * -changeValue} degrees Bullet Spread";
+    }
     public override void PickUp(GameObject player)
     {
-        player.GetComponent<PlayerAttack>().ChangeBulletSpread(bulletSpreadChange);
+        player.GetComponent<PlayerAttack>().ChangeBulletSpread(changeValue);
         base.PickUp();
     }
 }

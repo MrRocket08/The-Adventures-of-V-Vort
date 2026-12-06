@@ -21,6 +21,9 @@ public class GameMaster : MonoBehaviour
     [SerializeField] private float minSpawnDistance = 6f;
     [SerializeField] private Vector2 upgradeSpawnPosition = Vector2.zero;
     [SerializeField] private float upgradeSpacing = 2f;
+    [Header("Upgrade Rarity")]
+    [SerializeField] private float[] rarityWeights = { 0f, 6f, 3f, 1f }; // index = rarity; [0] unused
+    [SerializeField] private float luckBonusPerTier = 0.25f; // extra weight per luck point, per tier above common
 
     private readonly List<GameObject> enemies = new List<GameObject>();
     private readonly List<GameObject> upgrades = new List<GameObject>();
@@ -41,6 +44,8 @@ public class GameMaster : MonoBehaviour
     private bool restarting;
 
     private GameObject player;
+    private HealthManager hm;
+    private PlayerAttack pa;
     private MusicPlayer music;
     private GameObject startScreen, deathScreen;
     private Text deathSubtitle;
@@ -63,6 +68,8 @@ public class GameMaster : MonoBehaviour
             Debug.LogWarning("GameMaster: no MusicPlayer in the scene; menus and game will be silent.");
 
         player = GameObject.FindGameObjectWithTag("Player");
+        hm = player.GetComponent<HealthManager>();
+        pa = player.GetComponent<PlayerAttack>();
         if (player != null && player.TryGetComponent(out HealthManager playerHealth))
             playerHealth.Died += OnPlayerDeath;
         else
@@ -166,6 +173,12 @@ public class GameMaster : MonoBehaviour
             case State.Fighting:
                 if (AllDestroyed(enemies))
                 {
+                    // heals player to full (really wonky implementation bc of current architecture)
+                    hm.ChangeMaxHealth(0);
+                    
+                    // sets player ammo to full; again, wonky implementation
+                    player.GetComponent<PlayerAttack>().ChangeMaxAmmo(0);
+                    
                     SpawnUpgrades();
                     state = State.ChoosingUpgrade;
                 }
@@ -242,10 +255,46 @@ public class GameMaster : MonoBehaviour
         float startX = -(upgradesPerWave - 1) * upgradeSpacing / 2f;
         for (int i = 0; i < upgradesPerWave; i++)
         {
-            GameObject prefab = consumablePrefabs[UnityEngine.Random.Range(0, consumablePrefabs.Length)];
+            GameObject prefab = PickWeightedUpgrade();
             Vector2 pos = upgradeSpawnPosition + new Vector2(startX + i * upgradeSpacing, 0);
             upgrades.Add(Instantiate(prefab, pos, Quaternion.identity));
         }
+    }
+
+    // converts a consumable's rarity (1 = common, 2 = uncommon, 3 = rare) into a weight from rarityWeights
+    float GetWeight(GameObject prefab)
+    {
+        int rarity = prefab.GetComponent<Consumable>().rarity;
+        rarity = Mathf.Clamp(rarity, 1, rarityWeights.Length - 1);
+        float baseWeight = rarityWeights[rarity];
+
+        // luck adds weight to rarer tiers: common unchanged, uncommon +1x bonus, rare +2x bonus per luck point
+        int luck = pa != null ? pa.Luck : 0;
+        float luckMultiplier = 1f + luck * luckBonusPerTier * (rarity - 1);
+
+        return baseWeight * luckMultiplier;
+    }
+
+    // weighted random pick: each upgrade's chance is its weight divided by the total weight
+    GameObject PickWeightedUpgrade()
+    {
+        // 1. total number of "tickets"
+        float total = 0f;
+        foreach (GameObject prefab in consumablePrefabs)
+            total += GetWeight(prefab);
+
+        // 2. draw a ticket
+        float roll = UnityEngine.Random.Range(0f, total);
+
+        // 3. find which upgrade holds it
+        foreach (GameObject prefab in consumablePrefabs)
+        {
+            roll -= GetWeight(prefab);
+            if (roll < 0f) return prefab;
+        }
+
+        // only reached through float rounding at the very end
+        return consumablePrefabs[consumablePrefabs.Length - 1];
     }
 
     bool UpgradePickedUp()

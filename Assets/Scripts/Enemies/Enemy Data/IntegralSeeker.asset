@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: IntegralSeeker
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   rating: 6
-  maxHealth: 100
+  maxHealth: 50
   defense: 5
   moveSpeed: 5
   detectionRange: 15

@@ -2,10 +2,17 @@ using UnityEngine;
 
 public class HealthConsumable : Consumable
 {
-    public int percentHealthChange;
+
+    public override void DisplayText()
+    {
+        int gain = Mathf.RoundToInt(hm.HealthMax * (1 + changeValue / 100f) - hm.HealthMax);
+        consText.text = $"+{changeValue}% (+{gain}) Max Health";
+    }
+    
+    
     public override void PickUp(GameObject player)
     {
-        player.GetComponent<HealthManager>().ChangeMaxHealth(percentHealthChange);
+        player.GetComponent<HealthManager>().ChangeMaxHealth(changeValue);
         base.PickUp();
     }
 }
