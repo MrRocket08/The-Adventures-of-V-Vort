@@ -11,6 +11,11 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float _fireRate = 3f;
     [SerializeField] private int _maxAmmo = 5;
     [SerializeField] private float _reloadTime = 1f;
+    
+    public float FireRate => _fireRate;
+    public float ReloadTime => _reloadTime;
+    public int MaxAmmo => _maxAmmo;
+
 
     private int _currentAmmo;
     private float _nextFireTime; // earliest time player can shoot again
@@ -18,7 +23,6 @@ public class PlayerAttack : MonoBehaviour
     private bool _isReloading;
     
     public int CurrentAmmo => _currentAmmo;
-    public int MaxAmmo => _maxAmmo;
     public bool IsReloading => _isReloading;
     
     // used to fill in reload bar; 0 when reload starts, 1 when it finished
@@ -133,5 +137,29 @@ public class PlayerAttack : MonoBehaviour
     {
         _bulletDamage = Mathf.RoundToInt(_bulletDamage * (1 + changeValue / 100f));
         _bulletDamage = Mathf.Max(0, _bulletDamage);
+    }
+    
+    public void ChangeFireRate(int changeValue)
+    {
+        _fireRate += changeValue;
+        _fireRate = Mathf.Max(0, _fireRate);
+    }
+    
+    public void ChangeLuck(int changeValue)
+    {
+        _luck += changeValue;
+        _luck = Mathf.Max(_luck, 10);
+    }
+    
+    public void ChangeMaxAmmo(int changeValue)
+    {
+        _maxAmmo += changeValue;
+        _maxAmmo = Mathf.Max(0, _maxAmmo);
+    }
+    
+    public void ChangeReloadSpeed(float changeValue)
+    {
+        _reloadTime -= changeValue;
+        _reloadTime = Mathf.Max(0.1f, _reloadTime); // prevents reloads faster than 0.1 seconds
     }
 }

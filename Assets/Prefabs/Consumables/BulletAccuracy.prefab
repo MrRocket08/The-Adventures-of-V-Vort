@@ -155,7 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletAccuracyConsumable
   rarity: 1
   changeValueMin: -0.5
-  changeValueMax: -1.5
+  changeValueMax: -1.75
 --- !u!1 &2728018585562383129
 GameObject:
   m_ObjectHideFlags: 0

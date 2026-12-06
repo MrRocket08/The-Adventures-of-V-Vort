@@ -12860,7 +12860,7 @@ MonoBehaviour:
   _bulletSpeed: 20
   _bulletDamage: 10
   bulletLifetime: 5
-  _luck: 1
+  _luck: 0
 --- !u!70 &2041349271
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -12950,9 +12950,15 @@ MonoBehaviour:
   - {fileID: 1473559039529187041, guid: 8aea6300bf0033942a0a91e010e78f58, type: 3}
   - {fileID: 1271622465415921831, guid: cfa036f9ba619314682c7ca3cdc994bc, type: 3}
   consumablePrefabs:
-  - {fileID: 741934448231765340, guid: ab1e7863811cd8940a818e8388492492, type: 3}
-  - {fileID: 741934448231765340, guid: 78e046d2428cf4024b12d7eb9a29e57e, type: 3}
   - {fileID: 741934448231765340, guid: af20e634688e645f493b6e0497f58097, type: 3}
+  - {fileID: 741934448231765340, guid: 78e046d2428cf4024b12d7eb9a29e57e, type: 3}
+  - {fileID: 741934448231765340, guid: f4292401b418e4e6b942dab04cd2eda5, type: 3}
+  - {fileID: 741934448231765340, guid: 367055397cbb44ccbb525208c8b1bb0a, type: 3}
+  - {fileID: 741934448231765340, guid: fd5ab2a478aac4490a7523075ca8c42f, type: 3}
+  - {fileID: 741934448231765340, guid: 7ce2aa8222a73427a9a0b912f7fc4b22, type: 3}
+  - {fileID: 741934448231765340, guid: 59ce2eee7dd8b439889ab3e1b2d76e81, type: 3}
+  - {fileID: 741934448231765340, guid: 404b70ffbca0540bab0cb294fc01ff27, type: 3}
+  - {fileID: 741934448231765340, guid: ab1e7863811cd8940a818e8388492492, type: 3}
   - {fileID: 741934448231765340, guid: 24e7fd7673a7542099c061d34c5106a5, type: 3}
   maxEnemies: 20
   upgradesPerWave: 3

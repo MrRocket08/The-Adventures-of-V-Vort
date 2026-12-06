@@ -80,4 +80,10 @@ public class HealthManager : MonoBehaviour
         sr.enabled = true;
         flashRoutine = null;
     }
+    
+    public void ChangeInvincibilityDuration(float changeValue)
+    {
+        invincibilityDuration += changeValue;
+        invincibilityDuration = Mathf.Min(1f, invincibilityDuration); // prevents i-frames longer than 1s
+    }
 }
