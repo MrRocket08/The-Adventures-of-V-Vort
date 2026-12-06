@@ -6,6 +6,25 @@ public class PlayerAttack : MonoBehaviour
 {
     public Rigidbody2D PlayerRB;
     public Rigidbody2D BulletPrefab;
+
+    [Header("Ammo & Fire Rate")]
+    [SerializeField] private float _fireRate = 3f;
+    [SerializeField] private int _maxAmmo = 5;
+    [SerializeField] private float _reloadTime = 1f;
+
+    private int _currentAmmo;
+    private float _nextFireTime; // earliest time player can shoot again
+    private float _reloadEndTime; // earliest moment reload is finished
+    private bool _isReloading;
+    
+    public int CurrentAmmo => _currentAmmo;
+    public int MaxAmmo => _maxAmmo;
+    public bool IsReloading => _isReloading;
+    
+    // used to fill in reload bar; 0 when reload starts, 1 when it finished
+    public float ReloadProgress => _isReloading ? Mathf.Clamp01(1f - (_reloadEndTime - Time.time) / _reloadTime) : 0f;
+    
+    [Header("Bullet Information")]
     [SerializeField] private float _bulletSpread = 5f;
     [SerializeField] private float _bulletSpeed = 20f;
     [SerializeField] private int _bulletDamage = 10;
@@ -20,12 +39,38 @@ public class PlayerAttack : MonoBehaviour
         shootAction.Enable();
     }
 
+    void Start()
+    {
+        _currentAmmo = _maxAmmo;
+    }
+
     // Update is called once per frame
     void Update()
     {
-        if (shootAction.WasPressedThisFrame())
+        // if reloading, count down reload timer and prevent shooting
+        if (_isReloading)
+        {
+            if (Time.time >= _reloadEndTime)
+                EndReload();
+            return;
+        }
+        
+        // allow manual reloads
+        if (Keyboard.current.rKey.wasPressedThisFrame && _currentAmmo < _maxAmmo)
+        {
+            StartReload();
+            return;
+        }
+        
+        // can still click to fire, but can also hold mouse down; limited by fire rate
+        if (shootAction.IsPressed() && Time.time >= _nextFireTime)
         {
             Shoot();
+            _currentAmmo--;
+            _nextFireTime = Time.time + 1f / _fireRate;
+
+            if (_currentAmmo <= 0)
+                StartReload();
         }
     }
 
@@ -49,6 +94,18 @@ public class PlayerAttack : MonoBehaviour
         // kill the bullet after specified time so they don't pile up
         Destroy(bullet.gameObject, bulletLifetime);
     }
+
+    void StartReload()
+    {
+        _isReloading = true;
+        _reloadEndTime = Time.time + _reloadTime;
+    }
+
+    void EndReload()
+    {
+        _isReloading = false;
+        _currentAmmo = _maxAmmo;
+    }
     
     // getter-setter methods
     public void ChangeBulletSpread(float changeValue)
@@ -60,7 +117,7 @@ public class PlayerAttack : MonoBehaviour
     public void ChangeBulletSpeed(float changeValue)
     {
         _bulletSpeed = Mathf.RoundToInt(_bulletSpeed * (1 + changeValue / 100f));
-        _bulletSpeed = Mathf.Max(0, _bulletSpread);
+        _bulletSpeed = Mathf.Max(0, _bulletSpeed);
     }
     
     public void ChangeBulletDamage(int changeValue)
