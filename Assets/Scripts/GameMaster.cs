@@ -1,6 +1,10 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.Tilemaps;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
 using System;
 
 public class GameMaster : MonoBehaviour
@@ -22,14 +26,113 @@ public class GameMaster : MonoBehaviour
     private float spawnThreshold = 0.7f;
     private int waveNumber = 1;
 
-    private enum State { SpawningWave, Fighting, ChoosingUpgrade }
-    private State state = State.SpawningWave;
+    [Header("Menus")]
+    [SerializeField] private string gameTitle = "The Adventures of V-Vort";
+    [SerializeField] private Color startScreenColor = new Color(0.08f, 0.08f, 0.12f, 1f);
+    [SerializeField] private Color deathScreenColor = new Color(0.25f, 0.02f, 0.02f, 0.85f);
+    [SerializeField] private Color buttonColor = new Color(0.2f, 0.2f, 0.28f, 1f);
+
+    private enum State { Menu, SpawningWave, Fighting, ChoosingUpgrade, Dead }
+    private State state = State.Menu;
+
+    // Survives the scene reload so "Retry" can skip straight past the start screen
+    private static bool skipStartScreen;
+
+    private GameObject player;
+    private GameObject startScreen, deathScreen;
+    private Text deathSubtitle;
+
+    void Awake()
+    {
+        OnGameWake();
+    }
+
+    // ---------- Game flow ----------
+
+    // Runs when the game (scene) wakes: builds the menus and shows the start screen,
+    // unless we got here from the death screen's Retry button.
+    void OnGameWake()
+    {
+        BuildMenus();
+
+        player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null && player.TryGetComponent(out HealthManager playerHealth))
+            playerHealth.Died += OnPlayerDeath;
+        else
+            Debug.LogWarning("GameMaster: no Player with a HealthManager found; death screen won't trigger.");
+
+        if (skipStartScreen)
+        {
+            skipStartScreen = false;
+            StartRound();
+        }
+        else
+        {
+            ShowStartScreen();
+        }
+    }
+
+    // Runs when the player's health hits zero.
+    void OnPlayerDeath()
+    {
+        state = State.Dead;
+        deathSubtitle.text = $"You made it to wave {waveNumber}";
+        deathScreen.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    void ShowStartScreen()
+    {
+        state = State.Menu;
+        startScreen.SetActive(true);
+        deathScreen.SetActive(false);
+        SetPlayerControl(false);
+        Time.timeScale = 0f;
+    }
+
+    void StartRound()
+    {
+        startScreen.SetActive(false);
+        deathScreen.SetActive(false);
+        SetPlayerControl(true);
+        Time.timeScale = 1f;
+        state = State.SpawningWave;
+    }
+
+    // Reloading the scene resets the player, enemies, upgrades and wave count in one go
+    void RestartGame(bool goStraightToRound)
+    {
+        skipStartScreen = goStraightToRound;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    // Stops the player from moving or shooting (e.g. clicking a menu button) while a menu is open
+    void SetPlayerControl(bool enabled)
+    {
+        if (player == null) return;
+        if (player.TryGetComponent(out PlayerMovement movement)) movement.enabled = enabled;
+        if (player.TryGetComponent(out PlayerAttack attack)) attack.enabled = enabled;
+    }
 
     // Update is called once per frame
     void Update()
     {
         switch (state)
         {
+            case State.Menu:
+            case State.Dead:
+                break;
+
             case State.SpawningWave:
                 SpawnWave();
                 state = State.Fighting;
@@ -139,5 +242,113 @@ public class GameMaster : MonoBehaviour
         foreach (GameObject entity in list)
             if (entity != null) return false;
         return true;
+    }
+
+    // ---------- Menu UI (built in code so the scene doesn't need a Canvas set up) ----------
+
+    void BuildMenus()
+    {
+        // Buttons need an EventSystem to receive clicks; use the new Input System's module
+        if (FindAnyObjectByType<EventSystem>() == null)
+        {
+            GameObject es = new GameObject("EventSystem", typeof(EventSystem));
+            es.AddComponent<InputSystemUIInputModule>().AssignDefaultActions();
+        }
+
+        GameObject canvasObj = new GameObject("Menu Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        Canvas canvas = canvasObj.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 100;
+        CanvasScaler scaler = canvasObj.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        // Start screen: title, Start, Quit
+        startScreen = CreatePanel(canvasObj.transform, "Start Screen", startScreenColor);
+        CreateText(startScreen.transform, gameTitle, 96, FontStyle.Bold);
+        CreateSpacer(startScreen.transform, 40);
+        CreateButton(startScreen.transform, "Start", StartRound);
+        CreateButton(startScreen.transform, "Quit", QuitGame);
+
+        // Death screen: message, Retry, Main Menu, Quit
+        deathScreen = CreatePanel(canvasObj.transform, "Death Screen", deathScreenColor);
+        CreateText(deathScreen.transform, "You Died", 110, FontStyle.Bold);
+        deathSubtitle = CreateText(deathScreen.transform, "", 44, FontStyle.Normal);
+        CreateSpacer(deathScreen.transform, 40);
+        CreateButton(deathScreen.transform, "Retry", () => RestartGame(true));
+        CreateButton(deathScreen.transform, "Main Menu", () => RestartGame(false));
+        CreateButton(deathScreen.transform, "Quit", QuitGame);
+
+        startScreen.SetActive(false);
+        deathScreen.SetActive(false);
+    }
+
+    // Full-screen colored panel that stacks its children vertically in the center
+    GameObject CreatePanel(Transform parent, string name, Color color)
+    {
+        GameObject panel = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup));
+        panel.transform.SetParent(parent, false);
+
+        RectTransform rect = panel.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+
+        panel.GetComponent<Image>().color = color;
+
+        VerticalLayoutGroup layout = panel.GetComponent<VerticalLayoutGroup>();
+        layout.childAlignment = TextAnchor.MiddleCenter;
+        layout.spacing = 20;
+        layout.childControlWidth = layout.childControlHeight = false;
+        layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+        return panel;
+    }
+
+    Text CreateText(Transform parent, string content, int fontSize, FontStyle style)
+    {
+        GameObject obj = new GameObject("Text", typeof(RectTransform), typeof(Text));
+        obj.transform.SetParent(parent, false);
+        obj.GetComponent<RectTransform>().sizeDelta = new Vector2(1600, fontSize * 1.4f);
+
+        Text text = obj.GetComponent<Text>();
+        text.text = content;
+        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        text.fontSize = fontSize;
+        text.fontStyle = style;
+        text.color = Color.white;
+        text.alignment = TextAnchor.MiddleCenter;
+        text.raycastTarget = false;
+        return text;
+    }
+
+    void CreateSpacer(Transform parent, float height)
+    {
+        GameObject obj = new GameObject("Spacer", typeof(RectTransform));
+        obj.transform.SetParent(parent, false);
+        obj.GetComponent<RectTransform>().sizeDelta = new Vector2(10, height);
+    }
+
+    void CreateButton(Transform parent, string label, UnityEngine.Events.UnityAction onClick)
+    {
+        GameObject obj = new GameObject(label + " Button", typeof(RectTransform), typeof(Image), typeof(Button));
+        obj.transform.SetParent(parent, false);
+        obj.GetComponent<RectTransform>().sizeDelta = new Vector2(400, 90);
+        obj.GetComponent<Image>().color = Color.white;
+
+        Button button = obj.GetComponent<Button>();
+        ColorBlock colors = button.colors;
+        colors.normalColor = buttonColor;
+        colors.highlightedColor = buttonColor * 1.5f;
+        colors.pressedColor = buttonColor * 0.7f;
+        colors.selectedColor = buttonColor;
+        button.colors = colors;
+        button.onClick.AddListener(onClick);
+
+        Text text = CreateText(obj.transform, label, 44, FontStyle.Bold);
+        RectTransform textRect = text.GetComponent<RectTransform>();
+        textRect.anchorMin = Vector2.zero;
+        textRect.anchorMax = Vector2.one;
+        textRect.offsetMin = textRect.offsetMax = Vector2.zero;
     }
 }
