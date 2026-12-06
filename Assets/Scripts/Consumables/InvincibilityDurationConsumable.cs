@@ -5,7 +5,7 @@ public class InvincibilityDurationConsumable : Consumable
 
 	public override void DisplayText()
 	{
-		consText.text = "+0.1 seconds Invincibility after hit";
+		consText.text = "+0.1s Invincibility after hit";
 	}
     
 	public override void PickUp(GameObject player)

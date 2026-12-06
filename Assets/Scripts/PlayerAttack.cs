@@ -155,6 +155,7 @@ public class PlayerAttack : MonoBehaviour
     {
         _maxAmmo += changeValue;
         _maxAmmo = Mathf.Max(0, _maxAmmo);
+        _currentAmmo = _maxAmmo;
     }
     
     public void ChangeReloadSpeed(float changeValue)

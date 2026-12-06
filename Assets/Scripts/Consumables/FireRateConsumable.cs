@@ -5,7 +5,7 @@ public class FireRateConsumable : Consumable
 
 	public override void DisplayText()
 	{
-		consText.text = $"+{changeValue} Fire Rate per second";
+		consText.text = $"+{changeValue} Fire Rate";
 	}
     
 	public override void PickUp(GameObject player)

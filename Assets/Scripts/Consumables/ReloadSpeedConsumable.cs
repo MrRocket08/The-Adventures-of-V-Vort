@@ -5,7 +5,7 @@ public class ReloadSpeedConsumable : Consumable
 
 	public override void DisplayText()
 	{
-		consText.text = "-0.1 seconds Reload Duration";
+		consText.text = "-0.1s Reload Duration";
 	}
     
 	public override void PickUp(GameObject player)
