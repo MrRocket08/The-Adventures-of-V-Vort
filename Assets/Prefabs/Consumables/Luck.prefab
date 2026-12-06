@@ -155,7 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LuckConsumable
   rarity: 3
   changeValueMin: 1
-  changeValueMax: 2
+  changeValueMax: 1
 --- !u!1 &2728018585562383129
 GameObject:
   m_ObjectHideFlags: 0

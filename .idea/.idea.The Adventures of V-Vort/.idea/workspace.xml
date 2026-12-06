@@ -6,10 +6,13 @@
   <component name="ChangeListManager">
     <list default="true" id="8357ef86-b428-4678-b92a-dd6fb041ed4e" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.The Adventures of V-Vort/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.The Adventures of V-Vort/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Consumables/InvincibilityDuration.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Consumables/InvincibilityDuration.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/FireRateConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/FireRateConsumable.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/InvincibilityDurationConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/InvincibilityDurationConsumable.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/ReloadSpeedConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/ReloadSpeedConsumable.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Consumables/Luck.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Consumables/Luck.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/BulletDamageConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/BulletDamageConsumable.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/BulletSpeedConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/BulletSpeedConsumable.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/HealthConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/HealthConsumable.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/LuckConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/LuckConsumable.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/SpeedConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/SpeedConsumable.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GameMaster.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GameMaster.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerAttack.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerAttack.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

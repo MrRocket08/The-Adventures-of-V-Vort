@@ -2,11 +2,6 @@ using UnityEngine;
 
 public class BulletDamageConsumable : Consumable
 {
-    public override void Start()
-    {
-        base.Start();
-        changeValue += pa.Luck;
-    }
 
     public override void DisplayText()
     {

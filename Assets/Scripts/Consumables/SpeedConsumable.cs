@@ -2,11 +2,6 @@ using UnityEngine;
 
 public class SpeedConsumable : Consumable
 {
-    public override void Start()
-    {
-        base.Start();
-        changeValue += pa.Luck;
-    }
 
     public override void DisplayText()
     {

@@ -39,7 +39,7 @@ public class PlayerAttack : MonoBehaviour
     public float bulletLifetime;
 
     [Header("Other Information")] [SerializeField]
-    private int _luck = 1;
+    private int _luck = 0; // every run starts with no luck
 
     public int Luck => _luck;
 
@@ -148,7 +148,7 @@ public class PlayerAttack : MonoBehaviour
     public void ChangeLuck(int changeValue)
     {
         _luck += changeValue;
-        _luck = Mathf.Max(_luck, 10);
+        _luck = Mathf.Min(_luck, 10);
     }
     
     public void ChangeMaxAmmo(int changeValue)
