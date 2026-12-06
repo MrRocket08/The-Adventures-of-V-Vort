@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections;
 
 public class HealthManager : MonoBehaviour
@@ -8,7 +9,11 @@ public class HealthManager : MonoBehaviour
     [SerializeField] private int healthMax, healthCurrent;
     [SerializeField] private float invincibilityDuration;
     private float invincibleUntil;
-    
+    private bool isDead;
+
+    // Fired once, right before this object is destroyed (e.g. GameMaster listens for the player's death)
+    public event Action Died;
+
     public bool IsInvincible => Time.time < this.invincibleUntil;
     public int Health => healthCurrent;
 
@@ -29,8 +34,10 @@ public class HealthManager : MonoBehaviour
 
     void Update()
     {
-        if (healthCurrent < 1)
+        if (healthCurrent < 1 && !isDead)
         {
+            isDead = true;
+            Died?.Invoke();
             Destroy(gameObject);
             // TODO cue death animation
         }

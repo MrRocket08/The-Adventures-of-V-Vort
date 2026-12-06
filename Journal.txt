@@ -59,3 +59,9 @@
         - Made tracking bullets pass through walls
     Updated all existing enemy sprites and added sprites for Health, Speed, and Bullet Damage consumables
     Implemented Bullet Damage, Bullet Accuracy consumables
+
+12/6/26
+    Implemented bullet reload system and auto-style shooting
+    AI: Implemented start screen and death screen to complete the full game loop
+    AI: Implemented dynamic music in the game so that only the bassline plays on the start screen and
+        the music loops on restart
