@@ -2,16 +2,20 @@ using UnityEngine;
 
 public class SpeedConsumable : Consumable
 {
-    public int speedPercentIncrease;
-    
     public override void Start()
     {
         base.Start();
-        consText.text = $"+{changeValue}% (+{hm.HealthMax * (1 + changeValue / 100f) - hm.HealthMax}) Max Health";
+        changeValue += pa.Luck;
+    }
+
+    public override void DisplayText()
+    {
+        int gain = Mathf.RoundToInt(pm.maxSpeed * (1 + changeValue / 100f) - pm.maxSpeed);
+        consText.text = $"+{changeValue}% (+{gain}) Max Speed";
     }
     public override void PickUp(GameObject player)
     {
-        float speedMult = 1 + speedPercentIncrease / 100f;
+        float speedMult = 1 + changeValue / 100f;
         player.GetComponent<PlayerMovement>().maxSpeed *= speedMult;
         base.PickUp();
     }

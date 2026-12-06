@@ -6,16 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="8357ef86-b428-4678-b92a-dd6fb041ed4e" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.The Adventures of V-Vort/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.The Adventures of V-Vort/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Consumables/BulletAccuracyItem.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Consumables/BulletAccuracyItem.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Consumables/BulletDamageItem.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Consumables/BulletDamageItem.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Consumables/HealthItem.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Consumables/HealthItem.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Consumables/SpeedItem.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Consumables/SpeedItem.prefab.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Attributes/HealthManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Attributes/HealthManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/BulletAccuracyConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/BulletAccuracyConsumable.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/BulletDamageConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/BulletDamageConsumable.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/Consumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/Consumable.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/HealthConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/HealthConsumable.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Consumables/SpeedConsumable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Consumables/SpeedConsumable.cs" afterDir="false" />
@@ -40,7 +33,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "consumable-system",
     "node.js.selected.package.tslint": "(autodetect)"
   }
 }]]></component>

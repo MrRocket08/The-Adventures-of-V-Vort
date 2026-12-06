@@ -28,6 +28,10 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float _bulletSpread = 5f;
     [SerializeField] private float _bulletSpeed = 20f;
     [SerializeField] private int _bulletDamage = 10;
+    
+    public float BulletSpread => _bulletSpread;
+    public float BulletSpeed => _bulletSpeed;
+    public int BulletDamage => _bulletDamage;
     public float bulletLifetime;
 
     [Header("Other Information")] [SerializeField]

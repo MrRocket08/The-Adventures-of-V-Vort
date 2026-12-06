@@ -6,8 +6,15 @@ public class HealthConsumable : Consumable
     {
         base.Start();
         changeValue += pa.Luck;
-        consText.text = $"+{changeValue}% (+{hm.HealthMax * (1 + changeValue / 100f) - hm.HealthMax}) Max Health";
     }
+
+    public override void DisplayText()
+    {
+        int gain = Mathf.RoundToInt(hm.HealthMax * (1 + changeValue / 100f) - hm.HealthMax);
+        consText.text = $"+{changeValue}% (+{gain}) Max Health";
+    }
+    
+    
     public override void PickUp(GameObject player)
     {
         player.GetComponent<HealthManager>().ChangeMaxHealth(changeValue);

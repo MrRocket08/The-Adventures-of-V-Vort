@@ -4,25 +4,36 @@ using UnityEngine.UI;
 
 public abstract class Consumable : MonoBehaviour
 {
-    public Sprite sprite;
     public int rarity;
-    [SerializeField] protected float activationRange = 1f;
+    protected float activationRange = 3f;
     [SerializeField] protected float changeValueMin;
     [SerializeField] protected float changeValueMax;
-    [SerializeField] protected int changeValue;
+    protected int changeValue;
     
-    [SerializeField] protected GameObject player;
-    [SerializeField] protected PlayerAttack pa;
-    [SerializeField] protected PlayerMovement pm;
-    [SerializeField] protected HealthManager hm;
+    protected GameObject player;
+    protected PlayerAttack pa;
+    protected PlayerMovement pm;
+    protected HealthManager hm;
 
-    [SerializeField] protected Canvas consCanvas;
-    [SerializeField] protected TMP_Text consText;
+    protected Canvas consCanvas;
+    protected TMP_Text consText;
     
     private float distToPlayer => Vector2.Distance(player.transform.position, transform.position);
 
-    virtual public void Start()
+    protected virtual void Awake()
     {
+        player = GameObject.FindGameObjectWithTag("Player");
+        pa = player.GetComponent<PlayerAttack>();
+        pm = player.GetComponent<PlayerMovement>();
+        hm = player.GetComponent<HealthManager>();
+
+        consCanvas = GetComponentInChildren<Canvas>(true);
+        consText = consCanvas.GetComponentInChildren<TMP_Text>();
+    }
+    
+    public virtual void Start()
+    {
+        consCanvas.enabled = false;
         changeValue = Mathf.RoundToInt(Random.Range(changeValueMin, changeValueMax));
     }
     
@@ -31,12 +42,16 @@ public abstract class Consumable : MonoBehaviour
         if (distToPlayer <= activationRange)
         {
             consCanvas.enabled = true;
+            DisplayText();
         }
         else
         {
             consCanvas.enabled = false;
         }
     }
+    
+    virtual public void DisplayText()
+    {}
     
     void OnTriggerEnter2D(Collider2D collision)
     {
