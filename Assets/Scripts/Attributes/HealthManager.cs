@@ -44,12 +44,6 @@ public class HealthManager : MonoBehaviour
             // TODO cue death animation
         }
     }
-
-    //public void AddHealth(int amount)
-    //{
-    //    healthCurrent = Mathf.Min(healthCurrent + amount, healthMax);
-    //}
-
     public void ChangeMaxHealth(int amount)
     {
         healthMax = Mathf.RoundToInt(healthMax * (1 + amount / 100f));

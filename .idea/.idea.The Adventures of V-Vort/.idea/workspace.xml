@@ -6,8 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="8357ef86-b428-4678-b92a-dd6fb041ed4e" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.The Adventures of V-Vort/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.The Adventures of V-Vort/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Attributes/HealthManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Attributes/HealthManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GameMaster.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GameMaster.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/bulletAccuracyConsumable.aseprite" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/bulletAccuracyConsumable.aseprite" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/bulletFirerateConsumable.aseprite" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/bulletFirerateConsumable.aseprite" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/maxAmmoConsumable.aseprite" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/maxAmmoConsumable.aseprite" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/reloadSpeedConsumable.aseprite" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/reloadSpeedConsumable.aseprite" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
