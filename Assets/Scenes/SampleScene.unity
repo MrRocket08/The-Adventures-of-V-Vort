@@ -12961,12 +12961,13 @@ MonoBehaviour:
   - {fileID: 741934448231765340, guid: ab1e7863811cd8940a818e8388492492, type: 3}
   - {fileID: 741934448231765340, guid: 24e7fd7673a7542099c061d34c5106a5, type: 3}
   maxEnemies: 20
+  waveScaling: 1.25
   upgradesPerWave: 3
   floorTilemap: {fileID: 804538144}
   wallTilemap: {fileID: 1533757456}
   minSpawnDistance: 10
   upgradeSpawnPosition: {x: 0, y: 10}
-  upgradeSpacing: 5
+  upgradeSpacing: 6
   rarityWeights:
   - 0
   - 4

@@ -190,7 +190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c3e3698f3dd4daebb222d4ae90131e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMotor
-  data: {fileID: 11400000, guid: ded0e2a2b2e8448298af720d56b26f99, type: 2}
+  data: {fileID: 11400000, guid: 7dba10c8b7a3847e5bfed19718d5fc01, type: 2}
 --- !u!114 &1843279739324016771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203,7 +203,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87b92cc7f2ef47edbe74cb32d7b23b3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBrain
-  data: {fileID: 11400000, guid: ded0e2a2b2e8448298af720d56b26f99, type: 2}
+  data: {fileID: 11400000, guid: 7dba10c8b7a3847e5bfed19718d5fc01, type: 2}
+  retreatBuffer: 1.5
+  retreatStepDistance: 3
 --- !u!70 &8508040198548832726
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
