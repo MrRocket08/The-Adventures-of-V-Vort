@@ -4,9 +4,11 @@ This is a bullet-hell roguelike which centers around fun references to math 21a 
 
 To play the game, download the executable files from the [GitHub repository](https://github.com/MrRocket08/The-Adventures-of-V-Vort) online in the "Releases" section. The regular .zip file is for Windows and the .app.zip file is for MacOS users. 
 
-For Windows users run: wget https://github.com/MrRocket08/The-Adventures-of-V-Vort/releases/download/v1.0.0/The.Adventures.of.V-Vort.zip
+For Windows users run: curl https://github.com/MrRocket08/The-Adventures-of-V-Vort/releases/download/v1.0.0/The.Adventures.of.V-Vort.zip
 
 For Mac users run: wget https://github.com/MrRocket08/The-Adventures-of-V-Vort/releases/download/v1.0.0/The.Adventures.of.V-Vort.app.zip
+
+At least one of wget and curl should already be installed on your Windows computer or Mac, but both work for this, so if one doesn't work, then you can try the other.
 
 Unzip the file, and run the executable the extracted folder titled "The Adventures of V-Vort." This will open up to a start screen where you can then begin the game from.
 
