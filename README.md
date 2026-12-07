@@ -1,20 +1,14 @@
-Hello CS50! Welcome to our game: The Adventures of VVort.
+Hello CS50! We are Dylan and Salar and we would like to welcome you to our game: The Adventures of VVort.
 
-This is a bullet-hell roguelike which centers around fun references to math 21a concepts, including 
-"vertical vorticity," or our alien player character, VVort.
+This is a bullet-hell roguelike which centers around fun references to math 21a concepts, including "vertical vorticity," or our alien player character, VVort.
 
-To play the game, find the build file (.exe) in /Build and run it on a windows computer. This will open up to a start
-screen where you can start the game from. All dependencies should be baked into the build
+To play the game, find the executable file in /Build associated with your (Windows or Mac) system execute the file. This will open up to a start screen where you can start the game from.
 
-The Adventures of VVort works with a system of waves where each wave gets progressively harder, but
-the game gives you character upgrades like speed, accuracy, or health between waves. There are three
-enemy types that each have a different ability. The Algebra Warrior shoots bullets directly at you,
-the Integral Seeker fires homing bullets that can travel through walls, and the Del Firer shoots
-bullets in all directions at once. You only have so much health, so be sure to think wisely about
-how aggressive you play and what upgrades you take between rounds!
+This project was built into an executable file via Unity, so there are no dependancies or configuration necessary to play it. The computer requirements for this to run are the default Unity requirements, so any Windows or MacOS system with more than about 8GB of RAM and decent proccessing power should be able to run it.
 
-When you die, you have the option of restarting the game from the beginning, going to the start menu,
-or quitting out of the game entirely.
+The Adventures of VVort works with a system of waves where each wave gets progressively harder, but the game gives you character upgrades like speed, accuracy, or health between waves. There are three enemy types that each have a different ability. The Algebra Warrior shoots bullets directly at you, the Integral Seeker fires homing bullets that can travel through walls, and the Del Firer shoots bullets in all directions at once. To move VVort around, you can use the WASD keys, and to aim and shoot, use the mouse position and left click. You only have so much health, so be sure to think wisely about how aggressive you play and what upgrades you take between rounds!
+
+When you die, you have the option of restarting the game from the beginning, going to the start menu, or quitting out of the game entirely.
 
 Here is a video to demonstrate our project: [TODO VIDEO LINK HERE]
 
