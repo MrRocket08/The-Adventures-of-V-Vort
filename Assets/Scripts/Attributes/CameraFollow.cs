@@ -19,7 +19,8 @@ public class CameraFollow : MonoBehaviour
     {
         cam = GetComponent<Camera>();
     }
-
+    
+    // The following function was generated with the use of Claude Code to add mouse-tracking on top of MrRocket08's boilerplate
     void LateUpdate()
     {
         if (target == null || Mouse.current == null) return;

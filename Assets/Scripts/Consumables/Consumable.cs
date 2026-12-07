@@ -37,6 +37,7 @@ public abstract class Consumable : MonoBehaviour
         changeValue = Mathf.RoundToInt(Random.Range(changeValueMin, changeValueMax));
     }
     
+    // show info if player close enough
     void Update()
     {
         if (distToPlayer <= activationRange)
@@ -50,6 +51,7 @@ public abstract class Consumable : MonoBehaviour
         }
     }
     
+    // derived classes inherit so they can display their unique text
     virtual public void DisplayText()
     {}
     

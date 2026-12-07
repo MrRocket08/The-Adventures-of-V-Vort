@@ -21,6 +21,7 @@ public class SeekingBullet : MonoBehaviour
         _speed = _rb.linearVelocity.magnitude;
     }
 
+    // The following function was written under the guidance of Claude Code
     void FixedUpdate()
     {
         if (!isSeeking || _target == null) return;
@@ -41,6 +42,7 @@ public class SeekingBullet : MonoBehaviour
         _rb.MoveRotation(newAngle);
     }
 
+    // triggers seeking bullets to lose "lock" after specified time
     private IEnumerator StopSeeking(float seconds)
     {
         yield return new WaitForSeconds(seconds);

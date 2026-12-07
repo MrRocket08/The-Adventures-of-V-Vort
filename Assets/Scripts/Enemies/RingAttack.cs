@@ -15,11 +15,14 @@ public class RingAttack : EnemyAttack
 		SpawnRing(startAngle, numBullets);
 	}
 
+	// shoots out ring of bullets!
 	private void SpawnRing(float startAngle, int numBullets)
 	{
 		for (int i = 0; i < numBullets; i++)
 		{
+			// iterates around circle to space bullets equally
 			float spawnAngle = startAngle + 360 / numBullets * i;
+			
 			GameObject spawnedBullet =
 				Instantiate(bulletPrefab, transform.position, Quaternion.Euler(0, 0, spawnAngle));
 

@@ -2,6 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
 
+// THE FOLLOWING SCRIPT was generated with the use of Claude Code
+
 // Menu: the bass line plays its intro once, then loops for as long as the menu is up.
 // Game: the main song's opening is the same as the bass line, so it starts at the bass's
 // current position (on the audio clock, dspTime) and the two quickly crossfade.

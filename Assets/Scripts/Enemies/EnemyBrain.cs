@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// The following implementation architecture was informed by Claude Code; all code by us
 public class EnemyBrain : MonoBehaviour
 {
 	[SerializeField] private EnemyData data;
@@ -42,9 +43,10 @@ public class EnemyBrain : MonoBehaviour
 
 	private float DistToPlayer => Vector2.Distance(transform.position, player.position);
 
-	// player is inside our personal space
+	// checks if player is within minimum range
 	private bool TooClose => DistToPlayer < data.avoidanceRange;
 
+	// if player moves into detection range, chase
 	private void UpdateIdle()
 	{
 		motor.Stop();
@@ -59,44 +61,52 @@ public class EnemyBrain : MonoBehaviour
 	{
 		float dist = DistToPlayer;
 
+		// if player within minimum range, retreat
 		if (TooClose)
 		{
 			state = State.Retreat;
 			return;
 		}
 
+		// if player out of range, idle
 		if (dist > data.detectionRange)
 		{
 			state = State.Idle;
 		}
 
+		// if player within attack range, attack
 		if (attack.InRange(player))
 		{
 			state = State.Attack;
 			return;
 		}
 		
+		// chase towards player
 		motor.MoveTo(player.position);
 	}
 
 	private void UpdateAttack()
 	{
+		// if player within minimum range, retreat
 		if (TooClose)
 		{
 			state = State.Retreat;
 			return;
 		}
 
+		// if player outside of attack range, chase
 		if (!attack.InRange(player))
 		{
 			state = State.Chase;
 			return;
 		}
 
+		// halt enemy and begin attack
 		motor.Stop();
 		attack.TryAttack(player);
 	}
 
+	// The following function was generated with the use of Claude Code
 	// back away from the player without attacking until we're at a safe distance again
 	private void UpdateRetreat()
 	{

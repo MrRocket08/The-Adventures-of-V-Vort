@@ -25,7 +25,7 @@ public class PlayerAttack : MonoBehaviour
     public int CurrentAmmo => _currentAmmo;
     public bool IsReloading => _isReloading;
     
-    // used to fill in reload bar; 0 when reload starts, 1 when it finished
+    // used to fill in reload bar; 0 when reload starts, 1 when it finishes
     public float ReloadProgress => _isReloading ? Mathf.Clamp01(1f - (_reloadEndTime - Time.time) / _reloadTime) : 0f;
     
     [Header("Bullet Information")]
@@ -45,7 +45,6 @@ public class PlayerAttack : MonoBehaviour
 
     private InputAction shootAction;
 
-    // OnEnable is called once before the first execution of Update after the MonoBehaviour is created
     void OnEnable()
     {
         shootAction = InputSystem.actions.FindAction("Attack");
@@ -57,7 +56,6 @@ public class PlayerAttack : MonoBehaviour
         _currentAmmo = _maxAmmo;
     }
 
-    // Update is called once per frame
     void Update()
     {
         // if reloading, count down reload timer and prevent shooting
@@ -68,25 +66,27 @@ public class PlayerAttack : MonoBehaviour
             return;
         }
         
-        // allow manual reloads
+        // allow manual reloads by pressing 'R'
         if (Keyboard.current.rKey.wasPressedThisFrame && _currentAmmo < _maxAmmo)
         {
             StartReload();
             return;
         }
         
-        // can still click to fire, but can also hold mouse down; limited by fire rate
+        // can still click to fire, but can also hold mouse down; shots limited by fire rate
         if (shootAction.IsPressed() && Time.time >= _nextFireTime)
         {
             Shoot();
             _currentAmmo--;
-            _nextFireTime = Time.time + 1f / _fireRate;
+            _nextFireTime = Time.time + 1f / _fireRate; // sets next time weapon can fire
 
+            // automatically reload if player runs out of ammo
             if (_currentAmmo <= 0)
                 StartReload();
         }
     }
 
+    // get direction to fire bullet, spawn it in, and give it initial velocity; also destroy bullet after a certain time
     void Shoot()
     {
         // get the mouse screen position and then convert it to world position (compatible with PlayerRB)
@@ -121,6 +121,7 @@ public class PlayerAttack : MonoBehaviour
     }
     
     // getter-setter methods
+    // should all be self-explanatory; but note that some increase via percentage while others increase via just a constant
     public void ChangeBulletSpread(float changeValue)
     {
         _bulletSpread += changeValue;
@@ -148,14 +149,14 @@ public class PlayerAttack : MonoBehaviour
     public void ChangeLuck(int changeValue)
     {
         _luck += changeValue;
-        _luck = Mathf.Min(_luck, 10);
+        _luck = Mathf.Min(_luck, 10); // caps Luck at 10 to prevent excessive rare upgrade spawning
     }
     
     public void ChangeMaxAmmo(int changeValue)
     {
         _maxAmmo += changeValue;
         _maxAmmo = Mathf.Max(0, _maxAmmo);
-        _currentAmmo = _maxAmmo;
+        _currentAmmo = _maxAmmo; // automatically fills ammo to max
     }
     
     public void ChangeReloadSpeed(float changeValue)

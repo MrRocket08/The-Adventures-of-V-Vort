@@ -24,12 +24,14 @@ public class EnemyMotor : MonoBehaviour
 	    agent.SetDestination(position);
  	}
 
+    // instantly stops enemy
     public void Stop()
     {
 	    agent.isStopped = true;
-	    agent.velocity = Vector3.zero; // instantly stop
+	    agent.velocity = Vector3.zero;
     }
 
+    // The following function was written under the guidance of Claude Code
     // finds the nearest walkable point within maxDistance of target (false if there isn't one)
     public bool TryGetNavMeshPoint(Vector2 target, float maxDistance, out Vector2 result)
     {
@@ -41,9 +43,4 @@ public class EnemyMotor : MonoBehaviour
 	    result = transform.position;
 	    return false;
     }
-
-    public bool ReachedEndOfPath() => !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance;
-
- 	// for animation/sprite flipping
- 	public Vector2 Velocity => agent.velocity;
 }

@@ -34,6 +34,7 @@ public class HealthManager : MonoBehaviour
         if (sr != null) originalColor = sr.color;
     }
 
+    // check for death
     void Update()
     {
         if (healthCurrent < 1 && !isDead)
@@ -41,29 +42,28 @@ public class HealthManager : MonoBehaviour
             isDead = true;
             Died?.Invoke();
             Destroy(gameObject);
-            // TODO cue death animation
         }
     }
-    public void ChangeMaxHealth(int amount)
-    {
-        healthMax = Mathf.RoundToInt(healthMax * (1 + amount / 100f));
-        healthCurrent = healthMax;
-    }
 
+    // The following function was written under the guidance of Claude Code
+    // take damage if not invincible
     public void TakeDamage(int amount)
     {
         if (IsInvincible) return;
         
         healthCurrent -= amount;
+        // set next time character will be vulnerable
         invincibleUntil = Time.time + invincibilityDuration;
 
+        // sprite flashes for visual effect
         if (sr != null)
         {
             if (flashRoutine != null) StopCoroutine(flashRoutine);
             flashRoutine = StartCoroutine(HitFlash());
         }
     }
-
+    
+    // The following function was written under the guidance of Claude Code
     private IEnumerator HitFlash()
     {
         sr.color = Color.red;
@@ -79,6 +79,13 @@ public class HealthManager : MonoBehaviour
 
         sr.enabled = true;
         flashRoutine = null;
+    }
+    
+    // getter-setter methods
+    public void ChangeMaxHealth(int amount)
+    {
+        healthMax = Mathf.RoundToInt(healthMax * (1 + amount / 100f));
+        healthCurrent = healthMax;
     }
     
     public void ChangeInvincibilityDuration(float changeValue)

@@ -13,7 +13,10 @@ public class AmmoUI : MonoBehaviour
     {
         ammoText.text = $"{pa.CurrentAmmo} / {pa.MaxAmmo}";
         
+        // shows reload bar if player reloading
         reloadBar.SetActive(pa.IsReloading);
+        
+        // sets proper fill amount for the reload bar
         if (pa.IsReloading)
             reloadFill.fillAmount = pa.ReloadProgress;
     }

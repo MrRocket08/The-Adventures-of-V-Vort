@@ -256,6 +256,7 @@ public class GameMaster : MonoBehaviour
         return points;
     }
 
+    // places upgrades at equally-spaced points and adds them to the upgrades list
     void SpawnUpgrades()
     {
         upgrades.Clear();
@@ -268,6 +269,7 @@ public class GameMaster : MonoBehaviour
         }
     }
 
+    // The following function was generated with the use of Claude Code
     // converts a consumable's rarity (1 = common, 2 = uncommon, 3 = rare) into a weight from rarityWeights
     float GetWeight(GameObject prefab)
     {
@@ -282,6 +284,7 @@ public class GameMaster : MonoBehaviour
         return baseWeight * luckMultiplier;
     }
 
+    // The following function was generated with the use of Claude Code
     // weighted random pick: each upgrade's chance is its weight divided by the total weight
     GameObject PickWeightedUpgrade()
     {
@@ -304,6 +307,8 @@ public class GameMaster : MonoBehaviour
         return consumablePrefabs[consumablePrefabs.Length - 1];
     }
 
+    // checks if a single upgrade has been picked up (signal to start next round)
+    // checks if a single upgrade has been picked up (signal to start next round)
     bool UpgradePickedUp()
     {
         foreach (GameObject upgrade in upgrades)
@@ -318,6 +323,7 @@ public class GameMaster : MonoBehaviour
         upgrades.Clear();
     }
 
+    // checks if all enemies in the wave have been killed
     bool AllDestroyed(List<GameObject> list)
     {
         foreach (GameObject entity in list)
@@ -327,6 +333,7 @@ public class GameMaster : MonoBehaviour
 
     // ---------- Menu UI (built in code so the scene doesn't need a Canvas set up) ----------
 
+    // The following function was generated with the use of Claude Code
     void BuildMenus()
     {
         // Buttons need an EventSystem to receive clicks; use the new Input System's module
@@ -365,6 +372,7 @@ public class GameMaster : MonoBehaviour
         deathScreen.SetActive(false);
     }
 
+    // The following function was generated with the use of Claude Code
     // Full-screen colored panel that stacks its children vertically in the center
     GameObject CreatePanel(Transform parent, string name, Color color)
     {
@@ -386,6 +394,7 @@ public class GameMaster : MonoBehaviour
         return panel;
     }
 
+    // The following function was generated with the use of Claude Code
     Text CreateText(Transform parent, string content, int fontSize, FontStyle style)
     {
         GameObject obj = new GameObject("Text", typeof(RectTransform), typeof(Text));
@@ -403,6 +412,7 @@ public class GameMaster : MonoBehaviour
         return text;
     }
 
+    // The following function was generated with the use of Claude Code
     void CreateSpacer(Transform parent, float height)
     {
         GameObject obj = new GameObject("Spacer", typeof(RectTransform));
@@ -410,6 +420,7 @@ public class GameMaster : MonoBehaviour
         obj.GetComponent<RectTransform>().sizeDelta = new Vector2(10, height);
     }
 
+    // The following function was generated with the use of Claude Code
     void CreateButton(Transform parent, string label, UnityEngine.Events.UnityAction onClick)
     {
         GameObject obj = new GameObject(label + " Button", typeof(RectTransform), typeof(Image), typeof(Button));
