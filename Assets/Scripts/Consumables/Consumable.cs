@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public abstract class Consumable : MonoBehaviour
 {
     public int rarity;
-    protected float activationRange = 3f;
+    protected float activationRange = 4f;
     [SerializeField] protected float changeValueMin;
     [SerializeField] protected float changeValueMax;
     protected int changeValue;
