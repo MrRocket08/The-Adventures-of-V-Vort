@@ -1,4 +1,6 @@
-**Overview**. How your project is structured. What are its main files or components, what is each responsible for, and how do they fit together? (A diagram is welcome but not required.)
+**VIEW THIS FILE IN CODE MODE**
+
+Overview. How your project is structured. What are its main files or components, what is each responsible for, and how do they fit together? (A diagram is welcome but not required.)
 
 /Assets
   /Music
