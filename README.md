@@ -2,7 +2,7 @@ Hello CS50! We are Dylan and Salar and we would like to welcome you to our game:
 
 This is a bullet-hell roguelike which centers around fun references to math 21a concepts, including "vertical vorticity," or our alien player character, VVort.
 
-To play the game, find the executable file in /Build associated with your (Windows or Mac) system execute the file. This will open up to a start screen where you can start the game from.
+To play the game, download the executable files from the GitHub repository online in the "Releases" section. The regular .zip file is for Windows and the .app.zip file is for MacOS users. Unzip the file, and run the executable the extracted folder titled "The Adventures of V-Vort. This will open up to a start screen where you can then begin the game from.
 
 This project was built into an executable file via Unity, so there are no dependancies or configuration necessary to play it. The computer requirements for this to run are the default Unity requirements, so any Windows or MacOS system with more than about 8GB of RAM and decent proccessing power should be able to run it.
 
@@ -10,6 +10,6 @@ The Adventures of VVort works with a system of waves where each wave gets progre
 
 When you die, you have the option of restarting the game from the beginning, going to the start menu, or quitting out of the game entirely.
 
-Here is a video to demonstrate our project: [TODO VIDEO LINK HERE]
+Finally, here is the [link to a video](https://youtu.be/xs9oWdiRIh4) to demonstrate our project!
 
 Enjoy the game!
