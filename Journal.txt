@@ -68,6 +68,7 @@
     Implemented structured consumable system with pop-up info text, rarities, and luck
         - pop-up info text, sprites, consumable scripts done by us
         - AI: helped implement rarity + luck system
+    Implemented all consumables with new system
     AI: Implemented enemy retreat system
     Rebalanced all enemies to take into account new system
-        - In general, reduced health
+        - In general, reduced health and increased movement speed
