@@ -107,18 +107,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1195387c5c1ccd468dbff6f4ac1e8d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  sprite: {fileID: 0}
-  rarity: 2
-  activationRange: 3
+  rarity: 1
   changeValueMin: 15
   changeValueMax: 25
-  changeValue: 0
-  player: {fileID: 0}
-  pa: {fileID: 0}
-  pm: {fileID: 0}
-  hm: {fileID: 0}
-  consCanvas: {fileID: 1137089236795520629}
-  consText: {fileID: 9200725360562160064}
 --- !u!61 &4754961967980473355
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -14,6 +14,7 @@ public class GameMaster : MonoBehaviour
     [SerializeField] private GameObject[] enemyPrefabs;
     [SerializeField] private GameObject[] consumablePrefabs;
     [SerializeField] private int maxEnemies = 20;
+    [SerializeField] private float waveScaling = 1.25f; //exponent to scale points per wave
     [SerializeField] private int upgradesPerWave = 3;
     [Header("Enemy Spawning")]
     [SerializeField] private Tilemap floorTilemap;
@@ -199,7 +200,7 @@ public class GameMaster : MonoBehaviour
     {
         enemies.Clear();
         int maxPoints, points;
-        maxPoints = points = (int) Math.Pow(waveNumber, 3 / 2f) * difficulty;
+        maxPoints = points = (int) Math.Pow(waveNumber, waveScaling) * difficulty;
         int tries = 0;
 
         // Each enemy takes one tile off this list, so no two share a tile

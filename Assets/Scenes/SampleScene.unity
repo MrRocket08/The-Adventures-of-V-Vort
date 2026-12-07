@@ -12969,8 +12969,8 @@ MonoBehaviour:
   upgradeSpacing: 5
   rarityWeights:
   - 0
-  - 6
-  - 3
+  - 4
+  - 2
   - 1
   luckBonusPerTier: 0.25
   gameTitle: The Adventures of V-Vort
