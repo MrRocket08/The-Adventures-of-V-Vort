@@ -65,3 +65,9 @@
     AI: Implemented start screen and death screen to complete the full game loop
     AI: Implemented dynamic music in the game so that only the bassline plays on the start screen and
         the music loops on restart
+    Implemented structured consumable system with pop-up info text, rarities, and luck
+        - pop-up info text, sprites, consumable scripts done by us
+        - AI: helped implement rarity + luck system
+    AI: Implemented enemy retreat system
+    Rebalanced all enemies to take into account new system
+        - In general, reduced health
