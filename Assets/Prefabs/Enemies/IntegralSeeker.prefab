@@ -255,7 +255,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1093e7667d3ac456a9fa7c4fe3aa012c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoubleShotSeekAttack
-  range: 15
+  range: 20
   cooldown: 5
   damage: 10
   bulletPrefab: {fileID: 3315651484884434837, guid: 3139a74762f444417a5412709bb664bd, type: 3}
