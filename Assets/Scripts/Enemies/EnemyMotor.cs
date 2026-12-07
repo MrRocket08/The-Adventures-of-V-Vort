@@ -30,6 +30,18 @@ public class EnemyMotor : MonoBehaviour
 	    agent.velocity = Vector3.zero; // instantly stop
     }
 
+    // finds the nearest walkable point within maxDistance of target (false if there isn't one)
+    public bool TryGetNavMeshPoint(Vector2 target, float maxDistance, out Vector2 result)
+    {
+	    if (NavMesh.SamplePosition(target, out NavMeshHit hit, maxDistance, NavMesh.AllAreas))
+	    {
+		    result = hit.position;
+		    return true;
+	    }
+	    result = transform.position;
+	    return false;
+    }
+
     public bool ReachedEndOfPath() => !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance;
 
  	// for animation/sprite flipping

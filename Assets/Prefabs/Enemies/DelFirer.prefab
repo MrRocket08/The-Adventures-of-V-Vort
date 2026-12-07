@@ -177,6 +177,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   data: {fileID: 11400000, guid: 2ca337cee9f864256a8f72ad856270a8, type: 2}
   maxHealthField: 0
+  healthMax: 0
+  healthCurrent: 0
+  invincibilityDuration: 0
 --- !u!195 &4759328735242310450
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -188,12 +191,12 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.875
   m_Speed: 8
-  m_Acceleration: 8
+  m_Acceleration: 20
   avoidancePriority: 50
   m_AngularSpeed: 120
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
+  m_AutoBraking: 0
   m_AutoRepath: 1
   m_Height: 1.75
   m_BaseOffset: 0.875
@@ -237,6 +240,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBrain
   data: {fileID: 11400000, guid: ded0e2a2b2e8448298af720d56b26f99, type: 2}
+  retreatBuffer: 1.5
+  retreatStepDistance: 3
 --- !u!114 &2512707071175497147
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249,7 +254,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8d637b64f48a40a5ab49190dc4180df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingAttack
-  range: 15
+  range: 20
   cooldown: 4
   damage: 15
   bulletPrefab: {fileID: 3315651484884434837, guid: 4294c96141152412a95e1fce7b2885a3, type: 3}

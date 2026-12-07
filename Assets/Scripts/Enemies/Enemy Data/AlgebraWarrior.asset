@@ -16,6 +16,6 @@ MonoBehaviour:
   maxHealth: 30
   defense: 1
   moveSpeed: 3
-  detectionRange: 20
-  avoidanceRange: 3
+  detectionRange: 30
+  avoidanceRange: 5
   knockbackResist: 0

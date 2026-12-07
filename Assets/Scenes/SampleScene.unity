@@ -253,10 +253,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
+    x: 0.07501379
     y: 0
-    width: 1
-    height: 1
+    width: 1.8532817
+    height: 2.4372551
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -12964,9 +12964,15 @@ MonoBehaviour:
   upgradesPerWave: 3
   floorTilemap: {fileID: 804538144}
   wallTilemap: {fileID: 1533757456}
-  minSpawnDistance: 6
+  minSpawnDistance: 10
   upgradeSpawnPosition: {x: 0, y: 10}
   upgradeSpacing: 5
+  rarityWeights:
+  - 0
+  - 6
+  - 3
+  - 1
+  luckBonusPerTier: 0.25
   gameTitle: The Adventures of V-Vort
   startScreenColor: {r: 0.08, g: 0.08, b: 0.12, a: 1}
   deathScreenColor: {r: 0.25, g: 0.02, b: 0.02, a: 0.85}

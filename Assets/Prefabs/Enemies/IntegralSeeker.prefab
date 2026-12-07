@@ -141,6 +141,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   data: {fileID: 11400000, guid: 7dba10c8b7a3847e5bfed19718d5fc01, type: 2}
   maxHealthField: 0
+  healthMax: 0
+  healthCurrent: 0
+  invincibilityDuration: 0
 --- !u!195 &4361682447445002307
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -152,12 +155,12 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.875
   m_Speed: 5
-  m_Acceleration: 8
+  m_Acceleration: 10
   avoidancePriority: 50
   m_AngularSpeed: 120
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
+  m_AutoBraking: 0
   m_AutoRepath: 1
   m_Height: 1.75
   m_BaseOffset: 0.875
@@ -250,7 +253,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1093e7667d3ac456a9fa7c4fe3aa012c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoubleShotSeekAttack
-  range: 20
+  range: 15
   cooldown: 5
   damage: 10
   bulletPrefab: {fileID: 3315651484884434837, guid: 3139a74762f444417a5412709bb664bd, type: 3}
