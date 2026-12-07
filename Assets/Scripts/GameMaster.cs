@@ -201,20 +201,26 @@ public class GameMaster : MonoBehaviour
         enemies.Clear();
         int maxPoints, points;
         maxPoints = points = (int) Math.Pow(waveNumber, waveScaling) * difficulty;
-        int tries = 0;
+        float maxSingleCost = Mathf.Max(spawnThreshold * maxPoints, 1);
 
         // Each enemy takes one tile off this list, so no two share a tile
         List<Vector3> spawnPoints = GetSpawnPoints();
+        List<GameObject> affordable = new List<GameObject>();
 
-        while (points > 0 && tries < 3 && enemies.Count < maxEnemies && spawnPoints.Count > 0)
+        while (points > 0 && enemies.Count < maxEnemies && spawnPoints.Count > 0)
         {
-            GameObject enemy = enemyPrefabs[UnityEngine.Random.Range(0, enemyPrefabs.Length)];
-            int rating = (int) enemy.GetComponent<EnemyBrain>().Data.rating;
-            if (rating > points || rating > Mathf.Max(spawnThreshold * maxPoints, 1)) {
-                tries++;
-                continue;
+            // which enemies can we still buy with the points left?
+            affordable.Clear();
+            foreach (GameObject prefab in enemyPrefabs)
+            {
+                int cost = (int) prefab.GetComponent<EnemyBrain>().Data.rating;
+                if (cost <= points && cost <= maxSingleCost)
+                    affordable.Add(prefab);
             }
-            tries = 0;
+            if (affordable.Count == 0) break; // nothing fits the leftover points
+
+            GameObject enemy = affordable[UnityEngine.Random.Range(0, affordable.Count)];
+            int rating = (int) enemy.GetComponent<EnemyBrain>().Data.rating;
 
             int index = UnityEngine.Random.Range(0, spawnPoints.Count);
             Vector3 spawnPos = spawnPoints[index];
@@ -225,7 +231,7 @@ public class GameMaster : MonoBehaviour
         }
 
         if (enemies.Count == 0)
-            Debug.LogWarning("GameMaster: no open tiles far enough from the player to spawn enemies.");
+            Debug.LogWarning($"GameMaster: wave {waveNumber} spawned nothing (points: {maxPoints}, open tiles: {spawnPoints.Count}).");
     }
 
     // Returns the world-space centers of every open tile (floor, no wall)

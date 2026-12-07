@@ -108,8 +108,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rarity: 1
-  changeValueMin: 15
-  changeValueMax: 25
+  changeValueMin: 10
+  changeValueMax: 20
 --- !u!61 &4754961967980473355
 BoxCollider2D:
   m_ObjectHideFlags: 0
